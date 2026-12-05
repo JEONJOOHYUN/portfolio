@@ -6,7 +6,7 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CursorTrail } from "@/components/CursorTrail";
-import { portfolioData } from "@/data/portfolio";
+import { portfolioSource } from "@/data/portfolio";
 
 const paperlogy = localFont({
   variable: "--font-paperlogy",
@@ -30,8 +30,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: `${portfolioData.hero.name} | ${portfolioData.hero.role}`,
-  description: portfolioData.hero.tagline,
+  title: `${portfolioSource.hero.name} | ${portfolioSource.hero.role}`,
+  description: portfolioSource.hero.tagline,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

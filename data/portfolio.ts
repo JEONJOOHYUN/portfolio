@@ -1,5 +1,7 @@
 // 사이트에 보이는 모든 문구와 데이터는 이 파일에만 둡니다(컴포넌트에 직접 쓰지 않음).
 
+import { glueAll } from "./glue";
+
 export interface ContactLink {
   label: string;
   url: string;
@@ -93,7 +95,8 @@ export interface PortfolioData {
   timeline: TimelineItem[];
 }
 
-export const portfolioData: PortfolioData = {
+/** The text as written. Pages use portfolioData; page metadata uses this (no invisible joiners in titles). */
+export const portfolioSource: PortfolioData = {
   hero: {
     name: "전주현",
     role: "Frontend Developer",
@@ -356,3 +359,6 @@ export const portfolioData: PortfolioData = {
     },
   ],
 };
+
+/** What the pages show: the same text with "·" and "~" kept from starting a line (see glue.ts). */
+export const portfolioData: PortfolioData = glueAll(portfolioSource);
