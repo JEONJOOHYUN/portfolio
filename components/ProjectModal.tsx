@@ -180,7 +180,7 @@ export function ProjectModal({
                   {project.features.map((feature) => (
                     <li
                       key={feature}
-                      className="flex gap-2.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400"
+                      className="flex gap-2.5 text-sm leading-relaxed text-pretty text-zinc-600 dark:text-zinc-400"
                     >
                       <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-zinc-400 dark:text-zinc-500" />
                       <span>{feature}</span>

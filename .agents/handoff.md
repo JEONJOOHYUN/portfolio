@@ -1,6 +1,6 @@
 # Handoff — portfolio
 
-마지막 갱신: 2026-11-26
+마지막 갱신: 2026-12-05
 
 ## Current Goal
 
@@ -154,3 +154,4 @@
 - 2026-11-26(2): Workspace 사진 교체(내용 가림) + 모달, 메이플식 테마 전환, 메이플 새 아이콘, Next 16.4.6. Codex 리뷰 지적 1건(닫기 버튼 잘림) 반영.
 - 2026-11-01 Next 16.3.1 → 16.4.3 + `npm audit fix`(Next.js 10월 보안 업데이트(2026-10-14: Server Actions DoS·이미지 SVG RCE·use cache RCE, 16.4.1 에서 수정) — `next/image` 를 써서 이미지 항목이 걸림). lint·build·`next start` 로 `/`·`/pdf`·`/_next/image` 확인, Codex 리뷰 지적 없음.
 - 2026-12-04 README jakub 점검(4개 README, 19건 보고 → 사용자가 고른 6건): 이 README 를 저장소 소개형으로 다시 씀(사이트 → 만든 방식 → 작업 방식 → 실행 → 만든 사람, 자기소개 · 스택 · 프로젝트 표는 프로필로). 조사는 붙여 씀("API가"), 가운뎃점 " · ". 배지 색은 바꿨다가 사용자가 원래 색을 골라 되돌림(흰 글자 대비 2.0~3.6 : 1 그대로). **한글 단어 중간 줄바꿈 막기**: GitHub 은 한글을 아무 글자 사이에서나 끊어(NBSP 로도 못 막음, `<nobr>` · style 은 지워짐) 4개 README 의 한글 · 조사 경계에 U+2060 을 넣음(`C:/dev/_work/readme-glue/glue.mjs`, `--strip` 으로 뺌). GitHub 페이지에서 README 칸 폭 300~838px 를 4px 씩 재서 단어 중간 끊김 0 · 표 밀림은 프로필 표만 352px 이하(원래 336px 이하, 썸네일 칸 216px 때문). 미리보기 https://claude.ai/artifact/MaimDnyHSK7KhtwLRMLh8Q . 2026-12-05 푸시(`66a9ead`), 프로필 · 메이플 · 냠냠 README 도 같이 푸시. 프로필 썸네일 200 → 140px(휴대폰에서 표가 밀리던 것).
+- 2026-12-05 메이플 카드에 "내 수익"(캡처 읽기) 기능 한 줄 추가(사용자). 상세 창 기능 목록 줄에 `text-pretty` — 375px 에서 마지막 줄에 "둠" 한 글자만 남던 것(PDF 판은 원래 pretty). 375 · 768 · 1024 · 1280 · 1440 에서 줄 수 · 넘침 확인, lint · build 통과. 커밋만, 푸시는 메이플 Codex 검토 뒤(사용자).
