@@ -99,11 +99,11 @@ export interface PortfolioData {
 export const portfolioSource: PortfolioData = {
   hero: {
     name: "전주현",
-    role: "Frontend Developer",
+    role: "Full-Stack Developer",
     tagline:
-      "직접 쓰는 서비스를 만들고 운영하며, AI 도구와 함께 UI 디테일과 상태 관리를 다듬는 프론트엔드 개발자입니다.",
+      "직접 쓰는 서비스를 화면부터 DB·배포·운영까지 만들고, Claude\u00a0Code·Codex와 스펙·리뷰·검증을 거쳐 개발하는 풀스택 개발자입니다.",
     email: "jeonjh0321@gmail.com",
-    location: "South Korea",
+    location: "South\u00a0Korea",
     status: "새로운 기회를 찾고 있어요",
     photo: "/IdPhoto.jpg",
     links: [
@@ -127,22 +127,23 @@ export const portfolioSource: PortfolioData = {
 
   about: {
     summary: [
-      "Orca 한 화면에 여러 프로젝트를 띄워 두고 Claude Code와 Codex를 함께 쓰며 개발합니다. Claude Code가 프로젝트 지침(CLAUDE.md)에 맞춰 코드를 쓰면, 커밋 전에 Codex의 리뷰를 받아 지적 사항을 직접 판단해 반영하고 lint·build·브라우저 확인을 거쳐 배포합니다. 에이전트가 코드를 쓰는 동안 저는 무엇을 만들지 정하고, 결과가 설계 의도에 맞는지 검토하며, 상태 관리와 UI/UX 디테일을 다듬는 데 집중합니다.",
-      "React·React Native 팀 프로젝트에서 프론트엔드 구조 설계와 구현을 맡아 왔고, OpenAI API 등 AI 기술을 화면과 연결하는 작업을 즐깁니다. AI 모델과 백엔드가 만든 데이터를 프론트엔드가 어떻게 안전하고 효율적으로 주고받을지 함께 고민합니다.",
+      "Next.js와 Supabase로 화면부터 DB·인증·외부 API 연동·배포·운영까지 직접 맡습니다. 개인 프로젝트 메이플\u00a0대시보드는 기획부터 운영까지 혼자 하며, 매일 쓰는 사람의 불편을 바로 고쳐 키우고 있습니다.",
+      "새 기능은 스펙으로 정리하고, 화면은 방향이 다른 시안 3개 중 고른 뒤 Claude\u00a0Code가 구현합니다. 커밋 전에는 Codex의 리뷰 지적을 직접 판단해 반영하고, lint·build·테스트와 여러 화면 폭 확인을 거쳐 배포합니다. 결정과 기록은 두 에이전트가 함께 읽는 지식 저장소(second\u00a0brain)에 남기고, 저는 무엇을 만들지 정하고 결과가 설계 의도에 맞는지 검토합니다.",
+      "React·React Native 팀 프로젝트에서는 프론트엔드 구조 설계와 구현을, 졸업작품에서는 팀장으로 웹 앱 전체와 ESP32 펌웨어를 맡았습니다.",
     ],
     gpa: "4.21 / 4.5",
     skills: [
       {
-        category: "Frontend",
-        items: ["React", "React Native", "TypeScript", "Tailwind CSS", "CSS"],
+        category: "웹",
+        items: ["React", "Next.js", "TypeScript", "Tailwind\u00a0CSS", "shadcn/ui"],
       },
       {
-        category: "AI / 개발 환경",
-        items: ["Claude Code", "Codex", "Orca", "OpenAI API"],
+        category: "백엔드 · 배포 · 테스트",
+        items: ["Supabase", "Vercel", "GitHub\u00a0Actions", "Vitest", "Playwright"],
       },
       {
-        category: "Tools",
-        items: ["Figma", "Git", "VSCode"],
+        category: "AI · 개발 환경",
+        items: ["Claude\u00a0Code", "Codex", "Orca", "Git"],
       },
     ],
     workspace: {
