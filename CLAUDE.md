@@ -3,7 +3,7 @@
 # portfolio
 
 개인 포트폴리오 (Next.js 16). 상위 지침 `C:\dev\CLAUDE.md` 와 함께 적용된다 — 서로 부딪히면 이 파일이 우선한다.
-**작업을 시작하기 전에 `.agents/handoff.md` 를 먼저 읽는다.**
+**작업을 시작하기 전에 `.agents/handoff.md` 를 먼저 읽는다.** 결정 상세 = `.agents/decisions.md`, 지난 기록 = `.agents/history.md`.
 
 ## 반드시 지킬 것
 
