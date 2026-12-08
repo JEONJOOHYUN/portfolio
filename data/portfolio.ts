@@ -127,7 +127,7 @@ export const portfolioSource: PortfolioData = {
 
   about: {
     summary: [
-      "Next.js와 Supabase로 화면부터 DB·인증·외부 API 연동·배포·운영까지 직접 맡습니다. 개인 프로젝트 메이플\u00a0대시보드는 기획부터 운영까지 혼자 하며, 매일 쓰는 사람의 불편을 바로 고쳐 키우고 있습니다.",
+      "Next.js와 Supabase로 화면부터 DB·인증·외부 API 연동·배포·운영까지 직접 맡습니다. 개인 프로젝트 메이플\u00a0유틸리티는 기획부터 운영까지 혼자 하며, 매일 쓰는 사람의 불편을 바로 고쳐 키우고 있습니다.",
       "새 기능은 스펙으로 정리하고, 화면은 방향이 다른 시안 3개 중 고른 뒤 Claude\u00a0Code가 구현합니다. 커밋 전에는 Codex의 리뷰 지적을 직접 판단해 반영하고, lint·build·테스트와 여러 화면 폭 확인을 거쳐 배포합니다. 결정과 기록은 두 에이전트가 함께 읽는 지식 저장소(second\u00a0brain)에 남기고, 저는 무엇을 만들지 정하고 결과가 설계 의도에 맞는지 검토합니다.",
       "React·React Native 팀 프로젝트에서는 프론트엔드 구조 설계와 구현을, 졸업작품에서는 팀장으로 웹 앱 전체와 ESP32 펌웨어를 맡았습니다.",
     ],
@@ -158,7 +158,7 @@ export const portfolioSource: PortfolioData = {
   projects: [
     {
       id: "maple-dashboard",
-      title: "메이플 대시보드",
+      title: "메이플 유틸리티",
       tagline: "계산기부터 썬데이 예측·숙제 현황까지, 매일 쓰며 키운 메이플 도구 사이트",
       period: "2026.08 – 진행 중",
       team: "개인 프로젝트 (1인 기획·개발·운영)",
@@ -187,10 +187,10 @@ export const portfolioSource: PortfolioData = {
         "GitHub Actions",
         "Vercel Cron",
       ],
-      image: "/projects/MapleDashboard_img.png",
+      image: "/projects/Mautils_img.png",
       icon: "/projects/MapleDashboard_icon.png",
       githubUrl: "https://github.com/JEONJOOHYUN/maple-dashboard",
-      liveUrl: "https://maple-dashboard-eta.vercel.app/",
+      liveUrl: "https://mautils.com/",
       liveLabel: "사이트 보기",
       status: { label: "운영 중", live: true },
     },
@@ -332,7 +332,7 @@ export const portfolioSource: PortfolioData = {
     {
       id: "timeline-maple-dashboard",
       period: "2026.08 – 진행 중",
-      title: "메이플 대시보드",
+      title: "메이플 유틸리티",
       organization: "개인 프로젝트 · 기획·개발·운영",
       description:
         "계산기·썬데이 예측·회원 숙제 현황과 보스 수익·관리자 화면까지, 매일 쓰며 직접 운영하는 메이플 도구 사이트입니다.",
