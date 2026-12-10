@@ -189,7 +189,7 @@ export const portfolioSource: PortfolioData = {
       ],
       image: "/projects/Mautils_img.png",
       icon: "/projects/MapleDashboard_icon.png",
-      githubUrl: "https://github.com/JEONJOOHYUN/maple-dashboard",
+      githubUrl: "https://github.com/JEONJOOHYUN/mautils",
       liveUrl: "https://mautils.com/",
       liveLabel: "사이트 보기",
       status: { label: "운영 중", live: true },

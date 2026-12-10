@@ -1,6 +1,6 @@
 # Handoff — portfolio
 
-마지막 갱신: 2026-12-08 (정리: 결정 상세 → [decisions.md](decisions.md), 지난 기록 → [history.md](history.md), 원본 = `C:/dev/_backup/portfolio-handoff-2026-12-08/`)
+마지막 갱신: 2026-12-10 (메이플 카드 GitHub 링크 → 소개 저장소 mautils)
 
 ## Current Goal
 
@@ -30,7 +30,7 @@
   화면용으로 줄인 3문단(424자, 사실 더하지 않음). 스킬 = 지금 쓰는 13개 + Orca, **3묶음**(About 2열에서 Workspace 와 2×2). 여러 단어 이름은 데이터에 `\u00a0`.
 - **프로젝트 카드 4장**: 메이플 유틸리티 → 냠냠캔버스 → MonoGlyph → Typonic, 배치 "대표 1 + 3열". StudySwipe · Zombuilder · Wishes 는 타임라인만,
   CampusBrain 은 넣지 않음. 팀 프로젝트는 재배포 없이 시연 영상 + GitHub. 상태 배지 `project.status`, 버튼 문구 `project.liveLabel`.
-- **메이플 카드**(2026-12-08): 이름 "메이플 유틸리티", 링크 `https://mautils.com/`, 사진 = mautils.com 홈(1600×1000 다크 · 로그인 전). 저장소 이름 `maple-dashboard` 는 그대로.
+- **메이플 카드**(2026-12-08): 이름 "메이플 유틸리티", 링크 `https://mautils.com/`, 사진 = mautils.com 홈(1600×1000 다크 · 로그인 전). **GitHub 버튼 = 코드 없는 소개 저장소 `github.com/JEONJOOHYUN/mautils`(2026-12-10 — 메이플 저장소를 비공개로 바꿔 옛 링크가 404 가 됨. 소개 README + 업데이트 기록만 있음).**
   Workspace 사진 alt 의 "메이플 대시보드"는 그 사진 속 당시 화면이라 그대로.
 - **MonoGlyph** = 실제 담당(모델 리서치, 초기 화면 · 관리자 틀)만. **냠냠** 링크 = `/demo` 만, 제출 영상 링크는 넣지 않음(2026-12-07).
 - **Workspace 사진**은 민감한 것만 가림(경로 줄 · 상태줄 · 프로젝트/세션 목록 · 사용량 줄). 바꿀 때도 같은 기준.
