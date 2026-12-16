@@ -1,6 +1,6 @@
 # Handoff — portfolio
 
-마지막 갱신: 2026-12-10 (메이플 카드 GitHub 링크 → 소개 저장소 mautils)
+마지막 갱신: 2026-12-16 (메이플 카드 v1.1: 경험치 계산기 줄 · 새 홈 사진)
 
 ## Current Goal
 
@@ -14,7 +14,7 @@
   화면은 `portfolioData`(= `data/glue.ts` `glueAll` 로 "·" "~" 주변 줄바꿈을 막은 것), 제목 · 설명 메타는 원문 `portfolioSource`.
 - 라우트: `/` 원페이지(Hero → About → Projects → Experience), `/pdf` 클릭 없이 다 펼친 인쇄 · PDF판(같은 데이터).
 - 이미지: `public/projects/<Name>_img.(png|gif)` + `<Name>_icon.(png|jpg)`, 프로필 `public/IdPhoto.jpg`, 작업 화면 `public/workspace/orca-workspace.webp`.
-  메이플 카드 사진만 `Mautils_img.png`(아래 함정 "같은 이름으로 이미지 바꾸기").
+  메이플 카드 사진만 `Mautils_home.png`(아래 함정 "같은 이름으로 이미지 바꾸기").
 - 이 저장소 README · 프로필 README(github.com/JEONJOOHYUN, 원본 `C:/dev/_work/github-profile/`, 배너 원본 `banner.html` 은 git 밖) · 메이플 · 냠냠 README 는
   사이트 문구와 함께 고친다(자동 최신화는 안 함).
 
@@ -74,3 +74,4 @@
 - 2026-12-08: 사람인 이력서에 맞춰 풀스택으로(소개 3문단 424자 · 스킬 3묶음 · README · 프로필 배너) → `09fc076`.
 - 2026-12-08(2): 메이플 카드 = 메이플 유틸리티 · mautils.com · 새 홈 사진(`Mautils_img.png`) → `5614374`, 프로필 `232418d`, 메이플 README `14ea21c`(`main` 까지, 262 커밋 · 571 테스트).
 - 2026-12-08(3): handoff 정리 — 결정 상세 → `decisions.md`, 지난 기록 · TODO 원문 → `history.md`, 점검 스크립트 → `C:/dev/_work/portfolio-check/`.
+- 2026-12-16: 메이플 카드에 경험치 계산기 줄 · 홈 사진을 새 이름 `Mautils_home.png` 로(옛 `Mautils_img.png` 지움). lint · build · 다섯 폭 × 라이트 · 다크 · `/pdf` 확인. 점검 도구 폴더에 `npm i` 다시 함.

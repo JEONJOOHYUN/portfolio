@@ -172,6 +172,7 @@ export const portfolioSource: PortfolioData = {
         "썬데이 예측: Vercel Cron이 금요일 공지 이미지를 CLOVA OCR로 읽어 자동 기록하고(숫자가 어긋나면 “확인 필요”로 남김), GitHub Actions에서 매주 돌리는 표 데이터 모델(TabICL v2·TabPFN v2)과 통계를 섞어 다음 썬데이를 예측해 적중률과 함께 표시",
         "관리자: 결정석·큐브·메소 시세 같은 가격 기본값과 아이템 사전을 코드 수정 없이 화면에서 고치면 계산기 기본값이 바뀜",
         "기댓값 계산기·강화 기록: 스타포스·잠재능력·추가옵션·소울·어빌리티의 평균 비용을 넥슨 공식 확률표로 계산하고, 결과는 다른 계산 사이트와 대조, 계산식은 자동 테스트로 고정",
+        "경험치 계산기: 닉네임으로 최근 기록과 장비·스킬 설정을 읽어 레벨업 예상일과 사냥터별 경험치를 계산하고, 사냥터 192곳의 몬스터를 몇 번에 잡는지 추정. 추정식은 캐릭터 2개의 게임 실측 3건과 대조해 차이 2% 안으로 맞춤",
         "속도: Vercel 함수를 서울 리전에 고정하고 DB 조회를 캐싱해 응답을 수십~수백 ms로 줄이고, 메뉴 아이콘을 318KB → 21KB로 줄임",
       ],
       learnings:
@@ -187,7 +188,7 @@ export const portfolioSource: PortfolioData = {
         "GitHub Actions",
         "Vercel Cron",
       ],
-      image: "/projects/Mautils_img.png",
+      image: "/projects/Mautils_home.png",
       icon: "/projects/MapleDashboard_icon.png",
       githubUrl: "https://github.com/JEONJOOHYUN/mautils",
       liveUrl: "https://mautils.com/",
