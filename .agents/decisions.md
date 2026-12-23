@@ -96,6 +96,8 @@
   누른 구역은 사용자가 스크롤해 벗어날 때까지 켜 두고, 손으로 내릴 때는 기준선이 끝에서 화면 바닥까지 내려가 모든 구역이 한 번씩 켜진다. /pdf 에서 `/#…` 로 올 때 다시 스크롤하는 일(옛 ScrollToHash)도 여기.
   굵어지는 글자 폭은 `data-label` 로 미리 잡아 줄이 흔들리지 않는다. 넓은 화면의 `mt-[300px]` = Hero 높이라 Hero 글자 크기를 바꾸면 같이 고친다.
 - **문제 해결** = `<details>`, 첫 번째만 펼침. /pdf 와 인쇄에서는 전부 펼침(`.story::details-content`).
+  여닫는 움직임 = 메이플 `Reveal` 과 같은 값을 CSS 로만(사용자 2026-12-24): 높이 `0fr ↔ 1fr` 열 때 0.3초 · 닫을 때 0.2초, 글은 12px + 흐림 4px(0.3 · 0.15초), `+` · `−` 는 `SwapIcon` 처럼 겹쳐서 교차.
+  처음부터 열린 항목(`data-still`)은 누르기 전까지 움직이지 않는다. `*` 규칙은 `::details-content` 에 안 닿아 움직임 줄이기는 따로 끈다. 확인 = `_work/portfolio-check/v2/story.mjs` · `first.mjs`.
 - **프로젝트 카드** = 제목 · 글은 그냥 글이고 "자세히 보기" 버튼의 `::after` 가 카드 전체를 덮는다. 모달과 /pdf 의 본문은 `ProjectDetails` 하나. 데이터는 props 로 넘긴다(클라이언트 파일이 `data/portfolio.ts` 전체를 import 하지 않게).
 - **인쇄**: 다크에서 저장해도 밝게 — 토큰을 다시 정하고 `html { color-scheme: light !important }`(next-themes 가 인라인으로 넣은 dark 가 남으면 종이 여백이 까맣게 나옴). `body { zoom: 0.75 }` = 종이에서 약 9pt.
 - **기술 목록**은 배지 없이 글씨 한 줄, 설명할 수 있는 것만(Vitest · Playwright 뺌).

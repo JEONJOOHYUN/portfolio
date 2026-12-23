@@ -22,6 +22,7 @@
 - **색 = 역할 토큰**(`page` · `raised` · `ink` · `ink-soft` · `line` · `accent`), 글꼴 = SUIT Variable, 다크 = next-themes `class`, 한글 줄바꿈 = `keep-all` + `glueAll` + 데이터의 `\u00a0`.
 - **애니메이션은 순수 CSS**(`animate-rise` · `data-reveal` + RevealObserver). 예외 = 커서 꼬리(CursorTrail). `data-reveal` 은 transition · transform · opacity 유틸리티 없는 래퍼에만.
 - **구역 메뉴**는 켜짐을 직접 계산하고 누른 구역을 우선. 링크는 일반 `<a href="/#…">`. Hero 글자 크기를 바꾸면 메뉴의 `mt-[300px]` 도.
+- **문제 해결 여닫기** = `<details>` + CSS 만(메이플 `Reveal` · `SwapIcon` 값, globals.css `.story`).
 - **모달** = 기본 `<dialog>` + `showModal()`. 이미지는 카드 hover/focus 때 `preloadProjectImages()`.
 - **메이플 링크** = https://mautils.com · 코드 없는 소개 저장소 `mautils`. 냠냠 = `/demo` 만. 팀 프로젝트는 시연 영상 + GitHub. MonoGlyph 는 실제 담당만.
 - **기술 목록**에 Vitest · Playwright 를 넣지 않음. 테스트 개수는 성과로 쓰지 않음.
