@@ -60,7 +60,7 @@ handoff 에서 내린 원문(추가만 한다).
 
 ## 2026-12-24 개편 전 handoff 에서 옮김(원문)
 
-## 정해진 결정 (한 줄씩 — 상세 · 이유는 [decisions.md](decisions.md))
+### 정해진 결정 (한 줄씩 — 상세 · 이유는 [decisions.md](decisions.md))
 
 - **글꼴** Paperlogy 9굵기 self-host · **다크모드** next-themes `class` + Tailwind `@custom-variant dark` · **한글 줄바꿈** body `keep-all` + `glueAll`.
 - **애니메이션은 순수 CSS**(Framer Motion 다시 넣지 않음). 스크롤 등장 = `data-reveal`(transition · transform · opacity 유틸리티 없는 래퍼에만) +
@@ -78,7 +78,7 @@ handoff 에서 내린 원문(추가만 한다).
 - **Workspace 사진**은 민감한 것만 가림(경로 줄 · 상태줄 · 프로젝트/세션 목록 · 사용량 줄). 바꿀 때도 같은 기준.
 - **Hero 상태 배지** "새로운 기회를 찾고 있어요" — 취업이 되면 바꾸거나 지운다.
 
-## 할 일 · 미정
+### 할 일 · 미정
 
 - **개편 = 시안 4번 확정, 반영 전** → redesign-plan.md 만 읽고 1번부터(사이트 · README 3개 · 이력서를 한 번에).
 - 미정(사용자): 메이플 보스 수익 · 총 수익을 카드 · README 에 넣을지(brain portfolio "미해결 질문").
@@ -88,3 +88,42 @@ handoff 에서 내린 원문(추가만 한다).
 - 2026-12-08: 사람인 이력서에 맞춰 풀스택으로(소개 3문단 424자 · 스킬 3묶음 · README · 프로필 배너) → `09fc076`.
 - 2026-12-08(2): 메이플 카드 = 메이플 유틸리티 · mautils.com · 새 홈 사진(`Mautils_img.png`) → `5614374`, 프로필 `232418d`, 메이플 README `14ea21c`(`main` 까지, 262 커밋 · 571 테스트).
 - 2026-12-08(3): handoff 정리 — 결정 상세 → `decisions.md`, 지난 기록 · TODO 원문 → `history.md`, 점검 스크립트 → `C:/dev/_work/portfolio-check/`.
+
+## 2026-12-24 개편으로 바뀐 옛 결정 (decisions 에서 옮김, 원문)
+
+- **폰트**: Paperlogy 9굵기 self-host (`fonts/Paperlogy`, `next/font/local`, 변수 `--font-paperlogy`) + 한글 폴백 스택.
+  예전 Geist 는 한글 글리프가 없어 배포 후 tofu(□)가 났다.
+- **반응형 (2026-10-02, gfactory.ai 참고)**: 제목 `clamp()` 유동 크기, 모바일 원형 햄버거 + 48px 메뉴 항목,
+  주요 버튼 h-12, 상세 모달은 모바일 바텀시트. 카드 배치는 아래 "프로젝트 4장 (2026-11-26)".
+- **Navbar 섹션 링크는 `/#about` 형태의 일반 `<a>`**. next/link 는 다른 페이지(/pdf)에서 넘어올 때 해시로 스크롤하지 않는다.
+  `/pdf` 링크만 `<Link>`.
+- **ScrollToHash**: Next 가 하이드레이션 뒤 스크롤을 리셋해 `/#projects` 진입 위치를 잃는 문제 보정.
+  `behavior: "instant"` — 전역 `scroll-behavior: smooth` 때문에 `"auto"` 를 주면 애니메이션이 돼 버린다.
+- **/pdf**: 화면에서는 다크모드를 따르고, 인쇄할 때는 `.pdf-page` 규칙으로 항상 밝게. Navbar/Footer 는 `print:hidden`.
+- **Hero 상태 배지**: `hero.status` ("새로운 기회를 찾고 있어요") + 초록 ping 점. 취업이 되면 문구를 바꾸거나 지운다.
+- **자기소개·AI 도구 (2026-10-16)**: `about.summary` 는 **문단 배열(`string[]`)** — 사용자의 사람인 마이 커리어 문장을 사이트용으로 축약
+  (같은 날 사용자 요청: 길이 축약, "아키텍처 설계 전담" → "구조 설계와 구현을 맡아", "바이브 코딩" 표현은 사이트에서 뺌).
+  홈·`/pdf` 둘 다 map 으로 문단을 그린다. AI 묶음은 `AI / 개발 환경`: Claude Code·Codex·Orca·OpenAI API.
+  **Cursor(에디터)는 사용자 요청으로 사이트·README 에서 전부 제거** (지난 프로젝트 문장은 "AI 에이전트"/"AI 코딩 도구"로 바꿈,
+  MonoGlyph 의 Claude Agent 배지는 유지).
+- **Workspace 스크린샷 (2026-11-26 교체)**: `about.workspace`(이미지·크기·alt·캡션), 파일 `public/workspace/orca-workspace.webp`(1574×859,
+  사용자가 준 Orca 화면). **민감한 것만 가린다**(사용자, 2026-11-26 — 처음엔 전부 가렸다가 "너무 가렸다"로 A안 = 비교 https://claude.ai/artifact/YYaxs95ZjbYyEtFzKFXAtw, 2026-11-26 삭제됨):
+  파일 경로 줄(Windows 사용자 이름) · 상태줄(사용량 · 리셋 시각 · 비용 · 권한 모드) · 왼쪽 프로젝트/세션 목록(비공개 저장소 이름) · 아래 사용량 줄만
+  sharp `extract → blur(10) → composite`. 대화와 파일 트리(이름만)는 보이게 둔다. 바꿀 때도 같은 기준.
+  누르면 **모달로 크게**(`components/WorkspaceFigure.tsx`, 사용자 요청 — 새 탭 대신): 브라우저 기본 `<dialog>` + `showModal()` 이라 포커스 가두기 ·
+  Esc · 뒤 페이지 막기 · 닫은 뒤 썸네일로 포커스 복귀를 브라우저가 함(shadcn 안 들임). 바깥 클릭으로 닫힘, 열려 있는 동안 `html` 스크롤 잠금,
+  열고 닫을 때 0.96 → 1 + 배경 어둡게(`.lightbox`, globals.css, `@starting-style` · `allow-discrete`). 큰 사진은 열 때만 그림.
+  닫기 버튼은 사진 **바깥 위**(사진 속 Orca 창 닫기 ×와 헷갈려서) — 사진 높이는 `100dvh - 7rem` 까지라 낮은 가로 화면에서도 버튼이 보임(Codex 지적).
+- 메이플 아이콘 = 메이플 저장소 `app/icon.png`(새 버섯 로고)를 128px 로 → `MapleDashboard_icon.png`(옛 jpg 지움). 메이플 로고가 바뀌면 같이.
+- (2026-11-26) Wishes 카드 관련 결정과 지난 TODO 원문은 [history.md](history.md) 로 옮김.
+- **카드 상태 배지 (2026-10-16)**: `project.status = { label, live }` — 메이플 "운영 중"(live = 초록 점 깜빡임), 냠냠 "졸업작품 · 체험 가능",
+  팀 프로젝트 2개 "시연 영상"(회색 점). 배지는 **스크린샷 위가 아니라 제목 위**(스크린샷 왼쪽 위에 두니 Wishes 앱 로고를 가렸다).
+  모달 버튼·`/pdf` 링크 문구는 `project.liveLabel`("사이트 보기"/"시연 영상", 없으면 "데모 보기").
+  팀 프로젝트는 백엔드가 팀원 담당·API 비용이 있어 재배포하지 않고 시연 영상 + GitHub 로 둔다(사용자 동의).
+- **프로젝트 4장 (2026-11-26, 사용자 결정)**: 순서 메이플 유틸리티(옛 이름 메이플 대시보드) → 냠냠캔버스 → MonoGlyph → Typonic. 배치 = 시안 C
+  "대표 1 + 3열"(`ProjectCard` 의 `lead`): 첫 카드는 md↑ 2:1 오버레이 카드, 나머지 3장은 md↑ 한 줄 3열 타일(사진 위·글 아래,
+  "자세히 보기"를 `mt-auto` 로 바닥에 맞춰 세 장의 끝줄 일치). md 미만은 전부 타일 한 줄씩. 시안 캔버스 https://claude.ai/artifact/48XU1wJgXymLgA7Fm9oBbW (2026-11-26 삭제됨).
+  StudySwipe·Zombuilder·Wishes 카드는 **데이터에서 지움**(숨김 표시는 Projects 가 클라이언트 컴포넌트라 안 보이는 글도 번들에 실려서),
+  StudySwipe·Zombuilder 는 경력 타임라인에 남기고 `TimelineItem.icon` 으로 로고만 준다. Wishes 는 2026-11-26 운영 종료 → 타임라인 한 줄만
+  (링크·화면·실데이터 없음). CampusBrain 은 넣지 않는다(사용자 결정, 배포 일시 정지).
+- **직무 표기 (2026-12-08, 사람인 이력서와 맞춤 — brain `job-search` "(2026-12-08) 사람인 이력서 하나로 정리")**: `hero.role` = "Full-Stack Developer"(사이트 영어 표기 "About Me" 처럼 단어마다 대문자), 한 줄 소개는 "AI" 대신 Claude Code·Codex 이름으로 작업 방식을 보임(사람인 제목에서 AI 를 뺀 이유와 같음). `about.summary` = 이력서 간략 소개를 화면용으로 줄인 3문단(569 → 424자, 사용자 "소개 길어도 괜찮으려나" → 한 줄 소개 · 스킬 · Workspace 설명과 겹치는 "풀스택 개발자입니다" · Orca · CLAUDE.md · 인수인계 문서를 뺌, 사실은 더하지 않음). 이력서 원문은 사람인 · brain `job-search`. 스킬은 지금 쓰는 13개 + Orca 를 **3묶음**(웹 · 백엔드 · 배포 · 테스트 · AI · 개발 환경) — 4묶음이면 About 2열 칸에서 Workspace 사진이 혼자 남음. 여러 단어 이름("Claude Code" · "South Korea" · "GitHub Actions" · "Tailwind CSS" · "메이플 유틸리티" · "second brain")은 데이터에 `\u00a0` 로 묶음(375px 에서 "South⏎Korea" 등이 갈렸음). 타임라인 팀 프로젝트 "프론트엔드 …" 설명은 사실이라 그대로.
