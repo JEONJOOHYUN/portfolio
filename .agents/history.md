@@ -57,3 +57,34 @@ handoff 에서 내린 원문(추가만 한다).
 - 2026-12-05 줄바꿈: 크롬은 keep-all 에서도 "·" · "~" 앞뒤를 끊어 375px 에서 "삭제⏎·탈퇴", 320px 에서 "수십⏎~수백" 이 났음 → `data/glue.ts` `glueAll` 로 화면에 쓰는 데이터 전체에 U+2060(12글자 이하 묶음은 통째, 더 길면 점 뒤에서만 끊김, 띄운 " · " 는 앞에 NBSP). 원문 = `portfolioSource`(제목 · 설명 메타는 이것). 320 · 375 · 768 · 1024 · 1280 · 1440 에서 본문 · 상세 창 4개 · PDF 를 글자 위치로 재 문장부호로 시작하는 줄 · 단어 중간 끊김 0. 남은 것 = PDF 판 320px 가로 넘침 6px(머리의 GitHub 주소가 flex 칸 최소 폭, 원래 있던 것).
 - 2026-12-08 사람인 이력서(2026-12-08)와 맞춤: role Full-Stack Developer · 새 한 줄 소개 · About 3문단(424자) · 스킬 3묶음, 저장소 README(첫 줄 · 작업 방식 5줄 · 만든 사람) · 프로필 README(배너 라이트 · 다크 다시 그림 · alt · 기술 배지 13개 + Orca). 확인 = `next start` 3000 에서 320 · 375 · 768 · 1024 · 1280 · 1440, 라이트 · 다크, `/` · `/pdf` 를 playwright-core 로 재고 캡처(넘침 0 · 한 글자 줄 0 · 바꾼 문구 안 이름 갈림 0). 남은 것: `/pdf` 375px 메이플 카드 기술 줄 "GitHub⏎Actions"(이번에 안 바꾼 줄). 문구만이라 Codex 리뷰 생략, lint · build 통과.
 - 2026-12-08(2) 메이플 카드 주소 `maple-dashboard-eta.vercel.app` → `https://mautils.com/`(메이플이 연결한 브랜드 도메인, `www.mautils.com` 으로 넘어감) · 카드 사진을 mautils.com 홈(1600×1000 다크, 로그인 전, headless 로 Vercel 봇 확인 통과)으로. **사진 파일 이름을 `Mautils_img.png` 로 바꿈** — 같은 이름으로 덮으면 `/_next/image` 최적화 캐시(max-age 4시간)와 방문자 브라우저가 옛 그림을 계속 보여 줌(로컬에서 실제로 옛 그림이 나왔음). 프로필 README 링크 3곳 · 썸네일 `assets/maple.png` · 배너(겹친 화면) 도 새 사진으로(`banner.html` · `render.mjs` 경로도). 메이플 저장소 README 는 그 저장소에 다른 세션 작업이 열려 있어 손대지 않음. 이어서 사용자 "README 사진도 · 다 최신화하고 푸시" → 카드 · 타임라인 제목과 소개 문장의 이름을 **"메이플 유틸리티"**로(Workspace 사진 alt 는 그 사진 속 당시 화면이라 "메이플 대시보드" 그대로), 프로필 README 이름 · 배지 · alt, 메이플 저장소 README 주소 · 홈 사진 · 숫자(262 커밋 · 571 테스트, 2026-12-08 기준 — 테스트는 다른 세션의 커밋 안 된 변경을 빼려고 `origin/main` 을 worktree 로 꺼내 셈).
+
+## 2026-12-24 개편 전 handoff 에서 옮김(원문)
+
+## 정해진 결정 (한 줄씩 — 상세 · 이유는 [decisions.md](decisions.md))
+
+- **글꼴** Paperlogy 9굵기 self-host · **다크모드** next-themes `class` + Tailwind `@custom-variant dark` · **한글 줄바꿈** body `keep-all` + `glueAll`.
+- **애니메이션은 순수 CSS**(Framer Motion 다시 넣지 않음). 스크롤 등장 = `data-reveal`(transition · transform · opacity 유틸리티 없는 래퍼에만) +
+  `RevealObserver`. 예외 = 커서 꼬리(`CursorTrail`, rAF, 포인터 좌표 때문).
+- **모달** = 기본 `<dialog>` + `showModal()`(ProjectModal · WorkspaceFigure). 모달 이미지는 카드 hover/focus 때 `preloadProjectImages()` 로 미리 받음.
+- **Navbar 섹션 링크는 일반 `<a href="/#…">`**(next/link 는 `/pdf` 에서 돌아올 때 스크롤이 깨짐), `/pdf` 만 `<Link>`. `ScrollToHash` 는 `behavior: "instant"`.
+- **테마 전환** = 메이플과 같은 방식(`components/theme-transition.ts`). **누름** = `active:scale-[0.96]`, 누르는 곳 40px↑. shadcn/ui 미도입.
+- **직무 표기**(2026-12-08): "Full-Stack Developer" / "풀스택 개발자", 한 줄 소개는 "AI" 대신 Claude Code · Codex 이름으로. About = 이력서 간략 소개를
+  화면용으로 줄인 3문단(424자, 사실 더하지 않음). 스킬 = 지금 쓰는 13개 + Orca, **3묶음**(About 2열에서 Workspace 와 2×2). 여러 단어 이름은 데이터에 `\u00a0`.
+- **프로젝트 카드 4장**: 메이플 유틸리티 → 냠냠캔버스 → MonoGlyph → Typonic, 배치 "대표 1 + 3열". StudySwipe · Zombuilder · Wishes 는 타임라인만,
+  CampusBrain 은 넣지 않음. 팀 프로젝트는 재배포 없이 시연 영상 + GitHub. 상태 배지 `project.status`, 버튼 문구 `project.liveLabel`.
+- **메이플 카드**(2026-12-08): 이름 "메이플 유틸리티", 링크 `https://mautils.com/`, 사진 = mautils.com 홈(1600×1000 다크 · 로그인 전). **GitHub 버튼 = 코드 없는 소개 저장소 `github.com/JEONJOOHYUN/mautils`(2026-12-10 — 메이플 저장소를 비공개로 바꿔 옛 링크가 404 가 됨. 소개 README + 업데이트 기록만 있음).**
+  Workspace 사진 alt 의 "메이플 대시보드"는 그 사진 속 당시 화면이라 그대로.
+- **MonoGlyph** = 실제 담당(모델 리서치, 초기 화면 · 관리자 틀)만. **냠냠** 링크 = `/demo` 만, 제출 영상 링크는 넣지 않음(2026-12-07).
+- **Workspace 사진**은 민감한 것만 가림(경로 줄 · 상태줄 · 프로젝트/세션 목록 · 사용량 줄). 바꿀 때도 같은 기준.
+- **Hero 상태 배지** "새로운 기회를 찾고 있어요" — 취업이 되면 바꾸거나 지운다.
+
+## 할 일 · 미정
+
+- **개편 = 시안 4번 확정, 반영 전** → redesign-plan.md 만 읽고 1번부터(사이트 · README 3개 · 이력서를 한 번에).
+- 미정(사용자): 메이플 보스 수익 · 총 수익을 카드 · README 에 넣을지(brain portfolio "미해결 질문").
+- 남은 작은 것: `/pdf` 375px 메이플 카드 기술 줄 "GitHub⏎Actions" 갈림 · `/pdf` 320px 가로 넘침 6px(머리의 GitHub 주소가 flex 칸 최소 폭). 둘 다 예전부터.
+
+- 2026-12-04 ~ 05: README 4개 jakub 점검 · 한글 결합 문자(`_work/readme-glue`) · 메이플 카드 "내 수익" 줄 · `glueAll` 줄바꿈. 푸시 `66a9ead` · `fb5daaa` · `0442331`.
+- 2026-12-08: 사람인 이력서에 맞춰 풀스택으로(소개 3문단 424자 · 스킬 3묶음 · README · 프로필 배너) → `09fc076`.
+- 2026-12-08(2): 메이플 카드 = 메이플 유틸리티 · mautils.com · 새 홈 사진(`Mautils_img.png`) → `5614374`, 프로필 `232418d`, 메이플 README `14ea21c`(`main` 까지, 262 커밋 · 571 테스트).
+- 2026-12-08(3): handoff 정리 — 결정 상세 → `decisions.md`, 지난 기록 · TODO 원문 → `history.md`, 점검 스크립트 → `C:/dev/_work/portfolio-check/`.

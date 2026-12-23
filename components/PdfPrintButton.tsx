@@ -7,10 +7,10 @@ export function PdfPrintButton() {
     <button
       type="button"
       onClick={() => window.print()}
-      className="inline-flex items-center gap-2 rounded-full bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-[background-color,scale] duration-200 hover:bg-zinc-700 active:scale-[0.96] print:hidden dark:bg-zinc-50 dark:text-zinc-900 dark:hover:bg-zinc-200"
+      className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-ink pr-5 pl-4.5 text-[0.9375rem] font-semibold text-page transition-[scale] duration-200 hover:bg-ink/85 active:scale-[0.96]"
     >
-      <Printer size={16} />
-      PDF로 저장 / 인쇄
+      <Printer size={16} aria-hidden="true" />
+      PDF로 저장
     </button>
   );
 }

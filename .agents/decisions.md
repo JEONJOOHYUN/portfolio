@@ -84,3 +84,19 @@
   + 투명 테두리, 작업 화면은 outline 검정/흰색 10%, 본문 `text-pretty`·제목 `text-balance`, 둥근 따옴표·기간 en dash(–), 기술 배지 hover 없음,
   `scroll-padding-top`(헤더 73px), 모달 `overscroll-contain`, hover 로만 보이는 것은 `can-hover:` 변형(터치에선 항상 보임).
   13번(모달 포커스)도 같은 날 반영: ProjectModal 을 기본 `<dialog>` + `showModal()` 로(아래 ProjectModal).
+
+## 2026-12-24 개편 (위의 옛 결정 중 글꼴 · Hero · 카드 배치 · 스킬 묶음 · Workspace 사진 · 상태 배지는 여기로 바뀜)
+
+- **구성**: 첫 문장 → 메이플(숫자 3개 + 기준일) → 문제 해결 4개 → 다른 프로젝트 3장 + Wishes 한 줄 → 일하는 방식 → 학력 · 수상 → 쓰는 기술. 구역 이름은 왼쪽 160px 칸, 본문 최대 1080px(`components/Section.tsx`).
+  About · Experience 구역 · Navbar · Footer · 전화 버튼 · 상태 배지 · Orca 작업 사진 · 메이플 상세 글(기능 8줄)은 뺐다.
+- **숫자의 기준**: 방문자 = Clarity "지난 14일"(2026-12-11 0시부터, 봇 제외 — 공개 시각 22시부터만 세면 1,026), 가입 회원 = 관리자 2 제외, 공개 뒤 개선 = 공개 업데이트 기록 v1.1.0 ~ v1.3.0 줄 수. 사이트 · README 를 같은 값 · 같은 기준일로.
+- **색**: 역할 이름 토큰(`--page` `--raised` `--ink` `--ink-soft` `--line` `--accent`, globals.css). 컴포넌트에 zinc · hex 를 쓰지 않는다. 글자 대비 라이트 5.04 · 다크 7.36 이상.
+- **글꼴**: SUIT Variable 한 파일(`fonts/SUIT`, OFL). Paperlogy 9개(6.1MB) · Geist Mono 는 지움.
+- **구역 메뉴**(`JumpMenu`): 1240px(`wide`) 이상 = 오른쪽 세로, 그 아래 = 맨 위 한 줄. 켜짐은 직접 계산 — `:target-current` 는 큰 화면에서 끝 구역이 위까지 못 올라가 옆 구역이 켜졌다.
+  누른 구역은 사용자가 스크롤해 벗어날 때까지 켜 두고, 손으로 내릴 때는 기준선이 끝에서 화면 바닥까지 내려가 모든 구역이 한 번씩 켜진다. /pdf 에서 `/#…` 로 올 때 다시 스크롤하는 일(옛 ScrollToHash)도 여기.
+  굵어지는 글자 폭은 `data-label` 로 미리 잡아 줄이 흔들리지 않는다. 넓은 화면의 `mt-[300px]` = Hero 높이라 Hero 글자 크기를 바꾸면 같이 고친다.
+- **문제 해결** = `<details>`, 첫 번째만 펼침. /pdf 와 인쇄에서는 전부 펼침(`.story::details-content`).
+- **프로젝트 카드** = 제목 · 글은 그냥 글이고 "자세히 보기" 버튼의 `::after` 가 카드 전체를 덮는다. 모달과 /pdf 의 본문은 `ProjectDetails` 하나. 데이터는 props 로 넘긴다(클라이언트 파일이 `data/portfolio.ts` 전체를 import 하지 않게).
+- **인쇄**: 다크에서 저장해도 밝게 — 토큰을 다시 정하고 `html { color-scheme: light !important }`(next-themes 가 인라인으로 넣은 dark 가 남으면 종이 여백이 까맣게 나옴). `body { zoom: 0.75 }` = 종이에서 약 9pt.
+- **기술 목록**은 배지 없이 글씨 한 줄, 설명할 수 있는 것만(Vitest · Playwright 뺌).
+- 무게(1440px 홈): 받는 양 2,488 → 849KB, 요소 275 → 225개, 높이 4,708 → 2,097px.

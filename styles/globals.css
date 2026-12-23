@@ -4,49 +4,50 @@
    the `dark:` variant off that class instead of `prefers-color-scheme`. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Pointers that can hover. Tailwind's own `hover:` already waits for this; use
-   it for things that hide until hovered, so touch screens keep them visible. */
-@custom-variant can-hover (@media (hover: hover));
-
-/* Card depth: a hairline + soft layered shadow instead of a grey ring, so the
-   edge reads as elevation (and composes with focus rings). Dark swaps the
-   hairline to white since black shadows vanish on a black page. */
-@theme {
-  --shadow-card: 0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 2px rgb(0 0 0 / 0.06), 0 4px 12px rgb(0 0 0 / 0.04);
-  --shadow-card-hover: 0 0 0 1px rgb(0 0 0 / 0.06), 0 2px 4px rgb(0 0 0 / 0.06), 0 12px 28px rgb(0 0 0 / 0.1);
-  --shadow-card-dark: 0 0 0 1px rgb(255 255 255 / 0.08), 0 1px 2px rgb(0 0 0 / 0.5);
-  --shadow-card-dark-hover: 0 0 0 1px rgb(255 255 255 / 0.12), 0 12px 28px rgb(0 0 0 / 0.6);
-}
-
+/* Colours by role. Measured on the surface they sit on (2026-12-24): every text pair is 4.5:1 or more in both themes. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --page: #f4f3ef;
+  --raised: #fbfaf7; /* modal sheet */
+  --ink: #1c1b19;
+  --ink-soft: #66635d;
+  --line: #d9d6cf;
+  --accent: #b4430f;
+  --image-edge: rgb(0 0 0 / 0.1);
 }
 
 .dark {
-  --background: #0a0a0a;
-  --foreground: #ededed;
+  --page: #171614;
+  --raised: #211f1c;
+  --ink: #eeece6;
+  --ink-soft: #a9a59c;
+  --line: #35322d;
+  --accent: #f0915c;
+  --image-edge: rgb(255 255 255 / 0.1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-paperlogy), ui-sans-serif, system-ui, -apple-system,
+  --color-page: var(--page);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-suit), ui-sans-serif, system-ui, -apple-system,
     "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+/* 1240px: room for the 1080px column plus the section menu beside it */
+@theme {
+  --breakpoint-wide: 77.5rem;
 }
 
 /* ── Motion ────────────────────────────────────────────────────────────────
-   Pure CSS, no animation library (modeled on maple-mvp.com):
-   rise  — entrance: fade up                 → `animate-rise` + style animationDelay
-   sheen — a band of light sweeping across   → project card hover
-   ping  — a ring pulsing out from a dot     → "구직 중" status dot
+   Pure CSS, no animation library:
+   rise — entrance: fade up → `animate-rise` + style animationDelay
    Scroll reveal uses `data-reveal` + <RevealObserver/> (see below). */
 @theme {
   --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
   --animate-rise: rise 0.7s var(--ease-out-soft) both;
-  --animate-sheen: sheen 0.9s var(--ease-out-soft);
-  --animate-ping-soft: ping-soft 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
 
   @keyframes rise {
     from {
@@ -58,48 +59,88 @@
       transform: none;
     }
   }
-  @keyframes sheen {
-    from {
-      transform: translateX(-130%) skewX(-18deg);
-    }
-    to {
-      transform: translateX(260%) skewX(-18deg);
-    }
-  }
-  @keyframes ping-soft {
-    0% {
-      transform: scale(1);
-      opacity: 0.6;
-    }
-    80%,
-    100% {
-      transform: scale(2.6);
-      opacity: 0;
-    }
-  }
 }
 
 /* Keep the scrollbar slot when the modal locks scrolling, so the page does not
    shift sideways as it opens/closes. */
 html {
   scrollbar-gutter: stable;
-  /* the sticky navbar (64px phone, 72px desktop) would otherwise cover the
-     top of a section reached through /#about etc. */
-  scroll-padding-top: calc(4.5rem + 1px);
+  /* the sticky section menu (44px) would otherwise cover the top of a section reached through /#maple etc. */
+  scroll-padding-top: 60px;
 }
 
-* {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--page);
+  color: var(--ink);
   /* Korean wraps between characters by default ("전주현입니/다."), so break on
      word boundaries instead; overflow-wrap still rescues long URLs/tokens. */
   word-break: keep-all;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
   -webkit-tap-highlight-color: transparent;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  /* a hairline that keeps a pale screenshot from melting into the page */
+  .image-edge,
+  .image-edge-over::after {
+    outline: 1px solid var(--image-edge);
+    outline-offset: -1px;
+  }
+  /* the same for a clipped box whose image fills it: drawn above the image */
+  .image-edge-over::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+}
+
+/* The lit link is bold; every link reserves its bold width, so the row does not shift. */
+.jump a::after {
+  content: attr(data-label) / "";
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: 700;
+}
+
+/* Problem stories: our own + / − instead of the browser's triangle. */
+.story > summary {
+  list-style: none;
+}
+.story > summary::-webkit-details-marker {
+  display: none;
+}
+.story > summary::before {
+  content: "+" / "";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 600;
+}
+.story[open] > summary::before {
+  content: "−" / "";
+}
+
+/* The project modal's blocks come in one after another (--i from <ProjectDetails/>). */
+.stagger > * {
+  animation: var(--animate-rise);
+  animation-delay: calc(120ms + var(--i) * 50ms);
 }
 
 /* Scroll reveal. Content is visible by default (no JS = no hidden content);
@@ -118,50 +159,7 @@ body {
   transform: translateY(18px);
 }
 
-/* Workspace lightbox (<WorkspaceFigure/>, a native <dialog>). Fades and grows
-   in from 0.96; closing plays the same in reverse because display/overlay are
-   transitioned discretely. The page behind does not scroll while it is open. */
-.lightbox {
-  margin: auto;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  max-width: none;
-  max-height: none;
-  overflow: visible;
-  overscroll-behavior: contain;
-  opacity: 0;
-  scale: 0.96;
-  transition:
-    opacity 0.2s ease-out,
-    scale 0.2s ease-out,
-    display 0.2s allow-discrete,
-    overlay 0.2s allow-discrete;
-}
-.lightbox[open] {
-  opacity: 1;
-  scale: 1;
-}
-.lightbox::backdrop {
-  background: rgb(0 0 0 / 0);
-  transition:
-    background-color 0.2s ease-out,
-    display 0.2s allow-discrete,
-    overlay 0.2s allow-discrete;
-}
-.lightbox[open]::backdrop {
-  background: rgb(0 0 0 / 0.75);
-}
-@starting-style {
-  .lightbox[open] {
-    opacity: 0;
-    scale: 0.96;
-  }
-  .lightbox[open]::backdrop {
-    background: rgb(0 0 0 / 0);
-  }
-}
-/* the page behind any modal dialog (workspace lightbox, project modal) does not scroll */
+/* the page behind the project modal does not scroll */
 html:has(dialog:modal) {
   overflow: hidden;
 }
@@ -266,30 +264,45 @@ html.theme-vt-down::view-transition-old(root) {
   }
 }
 
-/* /pdf page: A4 with sensible margins, light background regardless of theme */
+/* Paper: A4, always the light colours, every story open, nothing waiting to be scrolled into view. */
 @page {
   size: A4;
-  margin: 16mm;
+  margin: 14mm;
 }
 
 @media print {
+  /* next-themes sets color-scheme inline; left dark, the paper's margins print black */
   html {
-    background: #fff;
+    color-scheme: light !important;
   }
-
-  /* Never print content that hasn't been scrolled into view yet. */
-  [data-reveal] {
+  :root,
+  .dark {
+    --page: #fff;
+    --ink: #1c1b19;
+    --ink-soft: #55524c;
+    --line: #d9d6cf;
+    --accent: #b4430f;
+    --image-edge: rgb(0 0 0 / 0.1);
+  }
+  [data-reveal],
+  .animate-rise {
     opacity: 1 !important;
     transform: none !important;
+    animation: none !important;
   }
-
-  /* The /pdf page follows the site's dark/light theme on screen, but
-     printed output should always be a plain light document regardless
-     of which theme was active. */
-  .pdf-page,
-  .pdf-page * {
-    background-color: #fff !important;
-    color: #18181b !important;
-    border-color: #e4e4e7 !important;
+  .story::details-content {
+    content-visibility: visible;
+    block-size: auto;
+  }
+  .story > summary::before {
+    display: none;
+  }
+  .story > summary,
+  .story > div {
+    padding-left: 0;
+  }
+  /* 16px on screen is large on paper: this prints it at about 9pt and keeps the two-column rows */
+  body {
+    zoom: 0.75;
   }
 }

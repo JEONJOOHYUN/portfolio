@@ -37,7 +37,11 @@ export function RevealObserver() {
     );
     for (const el of pending) if (!("revealed" in el.dataset)) io.observe(el);
 
-    return () => io.disconnect();
+    return () => {
+      io.disconnect();
+      // the class outlives this page on a client-side move to /pdf, where nothing would reveal the sections
+      document.documentElement.classList.remove("reveal-ready");
+    };
   }, []);
 
   return null;
