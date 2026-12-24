@@ -51,7 +51,7 @@
 - **글꼴**: SUIT Variable 한 파일(`fonts/SUIT`, OFL). Paperlogy 9개(6.1MB) · Geist Mono 는 지움.
 - **구역 메뉴**(`JumpMenu`): 1240px(`wide`) 이상 = 오른쪽 세로, 그 아래 = 맨 위 한 줄. 켜짐은 직접 계산 — `:target-current` 는 큰 화면에서 끝 구역이 위까지 못 올라가 옆 구역이 켜졌다.
   누른 구역은 사용자가 스크롤해 벗어날 때까지 켜 두고, 손으로 내릴 때는 기준선이 끝에서 화면 바닥까지 내려가 모든 구역이 한 번씩 켜진다. /pdf 에서 `/#…` 로 올 때 다시 스크롤하는 일(옛 ScrollToHash)도 여기.
-  굵어지는 글자 폭은 `data-label` 로 미리 잡아 줄이 흔들리지 않는다. 넓은 화면의 `mt-[300px]` = Hero 높이라 Hero 글자 크기를 바꾸면 같이 고친다.
+  굵어지는 글자 폭은 `data-label` 로 미리 잡아 줄이 흔들리지 않는다. 멈추는 높이 = 구역이 멈추는 높이와 같은 `--section-top` 60px(32px · 60px · 세로 가운데를 비교해 고름 — 60 이면 누른 구역의 가로선과 메뉴 선이 맞음). 넓은 화면의 `mt-[300px]` = Hero 높이라 Hero 글자 크기를 바꾸면 같이 고친다.
 - **문제 해결** = `<details>`, 첫 번째만 펼침. /pdf 와 인쇄에서는 전부 펼침(`.story::details-content`).
   여닫는 움직임 = 메이플 `Reveal` 과 같은 값을 CSS 로만(사용자 2026-12-24): 높이 `0fr ↔ 1fr` 열 때 0.3초 · 닫을 때 0.2초, 글은 12px + 흐림 4px(0.3 · 0.15초), `+` · `−` 는 `SwapIcon` 처럼 겹쳐서 교차.
   처음부터 열린 항목(`data-still`)은 누르기 전까지 움직이지 않는다. `*` 규칙은 `::details-content` 에 안 닿아 움직임 줄이기는 따로 끈다. 확인 = `_work/portfolio-check/v2/story.mjs` · `first.mjs`.

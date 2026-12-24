@@ -66,8 +66,10 @@
    shift sideways as it opens/closes. */
 html {
   scrollbar-gutter: stable;
-  /* the sticky section menu (44px) would otherwise cover the top of a section reached through /#maple etc. */
-  scroll-padding-top: 60px;
+  /* Where a section reached through /#maple etc. stops: clear of the sticky menu row (44px). From 1240px the menu
+     column sticks at the same height, so its line starts level with the rule of the section just reached. */
+  --section-top: 60px;
+  scroll-padding-top: var(--section-top);
 }
 
 @media (prefers-reduced-motion: no-preference) {

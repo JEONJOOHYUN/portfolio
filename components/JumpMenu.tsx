@@ -108,7 +108,7 @@ export function JumpMenu({ links }: { links: { id: string; label: string }[] }) 
     <nav
       aria-label="구역 이동"
       // 300px on wide screens = the height of <Hero/>, so the column starts at the first rule
-      className="jump sticky top-0 z-10 -mx-6 mt-3 bg-page px-6 print:hidden wide:top-8 wide:col-start-2 wide:row-start-2 wide:mx-0 wide:mt-[300px] wide:self-start wide:border-l wide:border-line wide:px-0 wide:pl-4"
+      className="jump sticky top-0 z-10 -mx-6 mt-3 bg-page px-6 print:hidden wide:top-(--section-top) wide:col-start-2 wide:row-start-2 wide:mx-0 wide:mt-[300px] wide:self-start wide:border-l wide:border-line wide:px-0 wide:pl-4"
     >
       <ul
         ref={listRef}
