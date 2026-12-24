@@ -46,9 +46,11 @@ export interface Project {
   mainStack: string[];
   period: string;
   team: string;
-  role: string;
+  /** 무엇인지 쉬운 말로 두세 문장 */
   overview: string;
-  features: string[];
+  /** 맡은 일, 한 줄에 하나 */
+  work: string[];
+  /** 배운 점 한 문장 */
   learnings: string;
   achievement?: string;
   techStack: string[];
@@ -57,6 +59,8 @@ export interface Project {
   /** 모달 머리의 로고 */
   icon: string;
   githubUrl?: string;
+  /** 저장소에 일부 코드만 있을 때의 링크 문구(없으면 "GitHub") */
+  githubLabel?: string;
   liveUrl?: string;
   /** liveUrl 링크 문구 (체험이면 "체험해 보기", 영상이면 "시연 영상") */
   liveLabel?: string;
@@ -164,20 +168,15 @@ export const portfolioSource: PortfolioData = {
       part: "웹과 기기\u00a0프로그램을 모두\u00a0맡았습니다.",
       mainStack: ["Next.js", "Supabase", "ESP32"],
       period: "2026.10 – 2026.11",
-      team: "졸업작품(캡스톤디자인 2) · 2인 팀 팀장",
-      role: "팀장으로 기획과 일정을 맡고, 웹 앱 전체와 ESP32\u00a0펌웨어, 저울 조립·보정까지 직접 했습니다.",
+      team: "졸업작품, 2인 팀 팀장",
       overview:
-        "아이가 밥을 먹으면 식판 아래 로드셀이 줄어든 무게를 재고, 먹은 만큼 화면 속 그림이 자라는 식습관 도우미입니다. 캐릭터가 말하며 응원하고, 그림은 절대 줄어들지 않아 아이에게는 칭찬만 들립니다. 발표가 끝나 서버는 정리했고, 저울 없이 체험하는 시연 모드는 지금도 열립니다.",
-      features: [
-        "무게만으로 식사 상태 판단: 빈 식판 → 음식 담김 → 먹는 중 → 끝남을 상태 머신으로 나누고 추가 배식·쏟음·배불러요를 처리",
-        "아이 화면: 캐릭터 3종 × 테마 3종, 먹은 만큼 그림 조각이 7단계로 생기고 단계마다 음성으로 칭찬 (Motion + 직접 그린 SVG)",
-        "기기 연동: ESP32 + HX711 + 5kg 로드셀이 Wi‑Fi로 무게를 보내면 Edge Function → Realtime으로 화면에 반영. HTTPS 페이지가 집 안 기기에 직접 붙지 못하는 문제를 이 구조로 해결",
-        "시뮬레이터: 실제 기기와 같은 파이프라인(10Hz → 필터 → 전송 판단)이라 부품 없이 시험하고, 이걸로 체험 모드와 시연장용 무한 자동 시연을 만듦",
-        "부모 화면: 로그인·PIN, 목표 설정, 식사 기록, 저울 등록·영점·보정 마법사",
-        "저울 제작: 볼트로 다시 고정하고 보정해 10분 동안 흐름 0.5g 수준",
+        "아이가 밥을 먹은 만큼 화면 속 그림이 자라는 식습관 앱입니다. 식판 아래 저울이 줄어든 무게를 잽니다. 지금은 저울 없이 체험할 수 있습니다.",
+      work: [
+        "팀장으로 기획과 일정을 맡고, 웹\u00a0앱과 저울 프로그램을 모두 만들었습니다.",
+        "무게 변화만으로 먹는\u00a0중인지 다\u00a0먹었는지 구분했습니다.",
+        "자리에 따라 최대\u00a035%까지 틀어지던 저울을 다시 고정하고 보정했습니다.",
       ],
-      learnings:
-        "센서 값은 흔들리고 흐르기 때문에 필터와 유지 시간을 두고, 판단은 펌웨어보다 고치기 쉬운 웹 쪽에 모았습니다. 저울을 직접 조립하며 고정 방식에 따라 자리별로 −35%~+32%까지 틀어지는 걸 겪고 볼트로 다시 고정해 보정했습니다. 아이 앞에서는 그림이 줄거나 꾸중하는 말이 나오지 않게 하는 원칙을 먼저 정하고 기능을 맞췄습니다.",
+      learnings: "센서 값은 늘 흔들려서, 값이 안정된 뒤에 판단해야 한다는 것을 배웠습니다.",
       techStack: [
         "Next.js",
         "TypeScript",
@@ -200,26 +199,25 @@ export const portfolioSource: PortfolioData = {
       title: "MonoGlyph",
       what: "AI로 나만의 폰트를 만드는 서비스",
       meta: "3인\u00a0팀 · 한이음 장려상",
-      part: "AI\u00a0모델 비교와 초기\u00a0화면을 맡았습니다.",
-      mainStack: ["React", "TypeScript", "Tailwind\u00a0CSS"],
+      part: "AI\u00a0모델 비교와 관리자\u00a0화면을 맡았습니다.",
+      mainStack: ["Next.js", "TypeScript", "Tailwind\u00a0CSS"],
       period: "2025.04 – 2025.11",
       team: "3인 팀 프로젝트",
-      role: "어떤 폰트 생성 모델을 쓸지 조사하는 역할을 맡아 MX\u2011Font·DeepVecFont 같은 오픈소스 모델을 비교하고, 몇 글자를 입력받아야 효율적인지 검토했습니다. 최종 파이프라인에는 MX\u2011Font가 쓰였습니다. 화면은 ChatGPT처럼 원하는 스타일을 대화하듯 입력하는 초기 화면과, 생성된 폰트를 확인·관리하는 관리자 페이지의 틀을 만들어 팀원에게 넘겼습니다.",
       overview:
-        "사용자가 원하는 스타일의 폰트를 손쉽게 생성하고 조작할 수 있도록, 직관적인 UI/UX와 AI 기술을 결합한 맞춤형 폰트 생성 웹 서비스입니다.",
-      features: [
-        "폰트 생성 모델 리서치: MX\u2011Font, DeepVecFont 등 오픈소스 폰트 생성 모델을 조사·비교해 팀이 쓸 모델 후보를 정리 (최종 파이프라인은 MX\u2011Font 기반)",
-        "입력 글자 수 검토: 적은 글자만 받아 전체 한글 글꼴을 만들기 위해 몇 글자를 입력받아야 효율적인지 검토",
-        "초기 화면 구성: ChatGPT처럼 원하는 폰트 스타일을 대화하듯 입력하는 첫\u00a0화면의 틀을 만들어 팀원에게 전달",
-        "관리자 페이지: 생성된 폰트를 확인하고 관리하는 관리자 화면의 틀 제작",
+        "원하는 스타일을 글로 적으면 AI가 한글 폰트를 만들어 주는 웹 서비스입니다.",
+      work: [
+        "생성된 폰트를 확인하고 관리하는 관리자\u00a0화면을 처음부터 끝까지 만들었습니다.",
+        "스타일을 채팅처럼 입력하는 첫\u00a0화면은 기본\u00a0틀을 만들어 팀원에게 넘겼습니다.",
+        "폰트 생성 모델을 비교해 후보를 정리했고, 팀은 그중 MX\u2011Font를 썼습니다.",
+        "글자를 몇\u00a0개 입력받아야 효율적인지 검토했습니다.",
       ],
-      learnings:
-        "AI 서비스는 어떤 모델을 고르느냐에 따라 사용자에게 받아야 할 입력과 결과 품질, 전체 처리 흐름이 달라진다는 걸 모델을 비교하며 배웠습니다. 화면은 처음 구조를 잡아 팀원에게 넘기고 팀원이 이어서 개발하는 방식으로 협업했습니다.",
+      learnings: "어떤 AI 모델을 쓰느냐에 따라 화면에서 받아야 할 입력도 달라진다는 것을 배웠습니다.",
       achievement: "2025 한이음 드림업 공모전 창의도전형 장려상 수상",
-      techStack: ["React", "TypeScript", "Tailwind CSS", "OpenAI API", "Figma"],
+      techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "OpenAI API", "Figma"],
       image: "/projects/Monoglyph_img.png",
       icon: "/projects/Monoglyph_icon.png",
       githubUrl: "https://github.com/JEONJOOHYUN/MonoGlyph",
+      githubLabel: "GitHub (AI\u00a0코드)",
       liveUrl: "https://www.youtube.com/watch?v=NnAXeprRV0w",
       liveLabel: "시연 영상",
     },
@@ -232,17 +230,14 @@ export const portfolioSource: PortfolioData = {
       mainStack: ["Next.js", "TypeScript", "Tailwind\u00a0CSS"],
       period: "2025.04 – 2025.11",
       team: "4인 팀 (FE 2명, BE 2명)",
-      role: "Figma 시안을 기반으로 반응형 화면을 구현했고, 특히 키보드 입력마다 화면이 즉시 갱신돼야 하는 타자 연습 특성상 불필요한 리렌더링을 줄이는 상태 최적화 로직을 직접 작성했습니다.",
       overview:
-        "사용자 친화적인 UI/UX를 통해 누구나 손쉽게 코드 및 커스텀 텍스트 연습이 가능한 AI 기반 타자 연습 웹 플랫폼입니다.",
-      features: [
-        "실시간 타자 상태 관리 및 상호작용: 키보드 입력에 맞춰 타자 속도, 오타율을 실시간 계산하고 지연 없이 렌더링하도록 상태 최적화",
-        "픽셀 퍼펙트 반응형 UI: Figma 디자인을 바탕으로 Tailwind CSS로 다양한 디바이스에 맞는 반응형 UI 구현",
-        "맞춤형 연습 데이터 렌더링: 서버에서 받은 코딩 연습용 텍스트 데이터를 연습하기 편한 UI 컴포넌트로 구조화",
-        "AI 툴링을 통한 생산성 향상: AI 코딩 도구로 반복적인 레이아웃·보일러플레이트 코드 생성 자동화",
+        "프로그래밍 코드로 타자 연습을 하는 웹 서비스입니다. 원하는 글을 넣어 연습할 수도 있습니다.",
+      work: [
+        "프론트엔드 2명 중 한\u00a0명으로, 시안을 보고 화면 크기에 맞춰 바뀌는 화면을 만들었습니다.",
+        "타자를 칠 때마다 속도와 오타율이 바로 보이게 했습니다.",
+        "빠르게 쳐도 느려지지 않도록 바뀐 부분만 다시 그리게 했습니다.",
       ],
-      learnings:
-        "빠른 키보드 입력에도 화면이 즉각적으로 업데이트되어야 했기에, 불필요한 리렌더링을 줄이며 React 상태를 효율적으로 관리하고 렌더링을 최적화하는 경험을 쌓았습니다. AI 에이전트로 확보한 시간을 타이핑 시각적 피드백과 UI/UX 디테일을 다듬는 데 투자했습니다.",
+      learnings: "입력이 잦은 화면일수록 다시 그리는 부분을 줄여야 빠르다는 것을 배웠습니다.",
       achievement: "학과 최우수 프로젝트 선정",
       techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "OpenAI API", "Figma"],
       image: "/projects/Typonic_img.png",

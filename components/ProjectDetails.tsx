@@ -13,7 +13,7 @@ export function ProjectDetails({
   showUrls?: boolean;
 }) {
   const links = [
-    project.githubUrl && { label: "GitHub", url: project.githubUrl },
+    project.githubUrl && { label: project.githubLabel ?? "GitHub", url: project.githubUrl },
     project.liveUrl && { label: project.liveLabel ?? "사이트 보기", url: project.liveUrl },
   ].filter((link) => !!link);
   const part = (title: string, body: ReactNode) => (
@@ -25,14 +25,13 @@ export function ProjectDetails({
   const blocks: [string, ReactNode][] = [
     ["meta", <p key="p" className="text-ink-soft">{`${project.period}, ${project.team}`}</p>],
     ["overview", <p key="p">{project.overview}</p>],
-    ["role", part("맡은 일", <p className="text-ink-soft">{project.role}</p>)],
     [
-      "features",
+      "work",
       part(
-        "만든 것",
+        "맡은 일",
         <ul className="flex list-disc flex-col gap-1.5 pl-4.5 text-ink-soft marker:text-ink-soft">
-          {project.features.map((feature) => (
-            <li key={feature}>{feature}</li>
+          {project.work.map((item) => (
+            <li key={item}>{item}</li>
           ))}
         </ul>,
       ),
