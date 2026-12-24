@@ -12,7 +12,7 @@
   Framer Motion 같은 애니메이션 라이브러리를 다시 넣지 않는다(무게를 줄이려고 2026-10-02 에 걷어냈다).
 - `data-reveal` 은 transition·transform·opacity 유틸리티가 없는 래퍼 요소에만 붙인다.
 - 구역 메뉴(`components/JumpMenu.tsx`) 링크는 `/#section` 형태의 일반 `<a>` 를 유지한다. next/link 로 바꾸면 /pdf 에서 돌아올 때 스크롤이 깨진다.
-- 화면 변경은 모바일(375px)·데스크톱, 라이트·다크를 모두 확인한다. 화면 문구는 한국어.
+- 화면 변경은 `~/.claude/rules/jakub-way.md` 의 다섯 폭(375 · 768 · 1024 · 1280 · 1440), 라이트·다크를 모두 확인한다. 화면 문구는 한국어.
 - `AGENTS.md` 는 `next dev` 가 다시 쓰는 파일이라 수정하지 않는다. 규칙은 이 파일에 추가한다.
 - 이 저장소는 공개다. `.agents/handoff.md` 에는 기술 내용만 쓰고, 면접·지원 회사 정보는 `C:\dev\handoff.md` 에 둔다.
 - 작업이 끝나면 `.agents/handoff.md`(와 필요하면 `C:\dev\handoff.md`)를 갱신한다.
