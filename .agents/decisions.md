@@ -58,7 +58,7 @@
 - **프로젝트 카드** = 제목 · 글은 그냥 글이고 "자세히 보기" 버튼의 `::after` 가 카드 전체를 덮는다. 모달과 /pdf 의 본문은 `ProjectDetails` 하나. 데이터는 props 로 넘긴다(클라이언트 파일이 `data/portfolio.ts` 전체를 import 하지 않게).
 - **인쇄**: 다크에서 저장해도 밝게 — 토큰을 다시 정하고 `html { color-scheme: light !important }`(next-themes 가 인라인으로 넣은 dark 가 남으면 종이 여백이 까맣게 나옴). `body { zoom: 0.75 }` = 종이에서 약 9pt.
 - **기술 목록**은 배지 없이 글씨로, 설명할 수 있는 것만(Vitest · Playwright 뺌). 2026-12-24 지인 의견으로 두 줄로 나눔: 기술(React ~ shadcn/ui) / 서비스 · 도구(Supabase · Vercel · GitHub Actions · Git). Claude Code · Codex 는 "일하는 방식"에 이미 있어 목록에서 뺌.
-- **MonoGlyph 기술** = Claude Agent 가 아니라 **OpenAI API**(이미지 생성, 2026-12-24 사용자 확인). GitHub 링크는 핵심인 AI 코드(Python)라 문구를 "GitHub (AI 코드)"로(`githubLabel`). 화면 코드는 `MonoGlyph_FrontEnd`(Next.js 15, 공개)에 따로 있고 링크하지 않음.
+- **MonoGlyph 기술** = Claude Agent 가 아니라 **OpenAI API**(이미지 생성, 2026-12-24 사용자 확인). GitHub 링크는 핵심인 AI 코드(Python)라 문구를 "GitHub (ML 코드)"로(`githubLabel`, 사용자 "AI보단 ML"). 화면 코드는 `MonoGlyph_FrontEnd`(Next.js 15, 공개)에 따로 있고 링크하지 않음.
 - **MonoGlyph 담당**(2026-12-24 사용자): 관리자 화면 = 처음부터 끝까지, 첫 화면 = 기본 틀까지(그 뒤는 팀원), 모델 비교 · 입력 글자 수 검토. 화면 저장소의 커밋은 대부분 팀원 이름이고 관리자 화면도 팀원 커밋으로 들어와 있다.
 - **지난 프로젝트 글은 짧고 쉽게**(2026-12-24 사용자): 소개 한두 문장 · 맡은 일 서너 줄(`work`) · 배운 점 한 문장. "픽셀 퍼펙트" 같은 겉말을 쓰지 않는다. 옛 긴 글은 git `2d1a344`.
 - **카드의 기술 한 줄** = `mainStack` 세 개(누르기 전에 보이게), 전체는 모달의 `techStack`.

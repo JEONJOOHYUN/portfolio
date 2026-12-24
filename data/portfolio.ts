@@ -217,7 +217,7 @@ export const portfolioSource: PortfolioData = {
       image: "/projects/Monoglyph_img.png",
       icon: "/projects/Monoglyph_icon.png",
       githubUrl: "https://github.com/JEONJOOHYUN/MonoGlyph",
-      githubLabel: "GitHub (AI\u00a0코드)",
+      githubLabel: "GitHub (ML\u00a0코드)",
       liveUrl: "https://www.youtube.com/watch?v=NnAXeprRV0w",
       liveLabel: "시연 영상",
     },
