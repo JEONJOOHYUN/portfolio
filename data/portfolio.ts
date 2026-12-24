@@ -216,7 +216,7 @@ export const portfolioSource: PortfolioData = {
       learnings:
         "AI 서비스는 어떤 모델을 고르느냐에 따라 사용자에게 받아야 할 입력과 결과 품질, 전체 처리 흐름이 달라진다는 걸 모델을 비교하며 배웠습니다. 화면은 처음 구조를 잡아 팀원에게 넘기고 팀원이 이어서 개발하는 방식으로 협업했습니다.",
       achievement: "2025 한이음 드림업 공모전 창의도전형 장려상 수상",
-      techStack: ["React", "TypeScript", "Tailwind CSS", "Claude Agent", "Figma"],
+      techStack: ["React", "TypeScript", "Tailwind CSS", "OpenAI API", "Figma"],
       image: "/projects/Monoglyph_img.png",
       icon: "/projects/Monoglyph_icon.png",
       githubUrl: "https://github.com/JEONJOOHYUN/MonoGlyph",
