@@ -127,3 +127,15 @@ handoff 에서 내린 원문(추가만 한다).
   StudySwipe·Zombuilder 는 경력 타임라인에 남기고 `TimelineItem.icon` 으로 로고만 준다. Wishes 는 2026-11-26 운영 종료 → 타임라인 한 줄만
   (링크·화면·실데이터 없음). CampusBrain 은 넣지 않는다(사용자 결정, 배포 일시 정지).
 - **직무 표기 (2026-12-08, 사람인 이력서와 맞춤 — brain `job-search` "(2026-12-08) 사람인 이력서 하나로 정리")**: `hero.role` = "Full-Stack Developer"(사이트 영어 표기 "About Me" 처럼 단어마다 대문자), 한 줄 소개는 "AI" 대신 Claude Code·Codex 이름으로 작업 방식을 보임(사람인 제목에서 AI 를 뺀 이유와 같음). `about.summary` = 이력서 간략 소개를 화면용으로 줄인 3문단(569 → 424자, 사용자 "소개 길어도 괜찮으려나" → 한 줄 소개 · 스킬 · Workspace 설명과 겹치는 "풀스택 개발자입니다" · Orca · CLAUDE.md · 인수인계 문서를 뺌, 사실은 더하지 않음). 이력서 원문은 사람인 · brain `job-search`. 스킬은 지금 쓰는 13개 + Orca 를 **3묶음**(웹 · 백엔드 · 배포 · 테스트 · AI · 개발 환경) — 4묶음이면 About 2열 칸에서 Workspace 사진이 혼자 남음. 여러 단어 이름("Claude Code" · "South Korea" · "GitHub Actions" · "Tailwind CSS" · "메이플 유틸리티" · "second brain")은 데이터에 `\u00a0` 로 묶음(375px 에서 "South⏎Korea" 등이 갈렸음). 타임라인 팀 프로젝트 "프론트엔드 …" 설명은 사실이라 그대로.
+
+## 2026-12-24 뺀 커서 꼬리 (decisions 에서 옮김, 원문)
+
+- **커서 꼬리 (2026-10-02, gfactory.ai 커서 느낌)**: `components/CursorTrail.tsx`, 루트 레이아웃(`app/layout.tsx`)에 있어 홈·`/pdf` 모두 적용.
+  시스템 커서는 그대로 두고, 10px 점 10개가 꼬리처럼 따라오며 뒤로 갈수록 작고 옅어진다. 멈추면 꼬리가 포인터로
+  모였다가(약 0.65초) 페이드아웃, 창 밖으로 나가면 숨김. 흰 점 + `mix-blend-mode: difference` 라 라이트=검정,
+  다크=흰색, 스크린샷 위=반전. 호버 상태 변화·문구는 없다(카드에 이미 호버 반응이 있어 사용자가 빼자고 함).
+  위치는 React state 를 거치지 않고 rAF 루프가 각 점의 `transform` 에 직접 쓴다(점마다 앞 점을 lerp, 모이면 루프 정지).
+  "애니메이션은 CSS 만" 규칙의 유일한 예외 — 포인터 좌표는 CSS 로 못 받는다. 라이브러리는 없다.
+  `(hover: hover) and (pointer: fine)` 에서만, `prefers-reduced-motion` 이면 아예 동작 안 함, 인쇄 시 숨김.
+  검증 팁: 가려진 Chrome 창은 rAF 가 초당 1번 수준 → `window.requestAnimationFrame` 을 큐로 바꿔 수동으로 프레임을 돌린 뒤
+  스크린샷. 스크린샷 도구가 포인터를 창 밖으로 빼서 `pointerleave` 로 숨겨질 수 있다.

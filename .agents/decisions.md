@@ -26,15 +26,6 @@
   로 **같은 srcset/sizes** 를 미리 받아, 모달이 열릴 때는 메모리에서 바로 그린다.
   전체 화면 오버레이의 `backdrop-blur` 는 페이드 중 매 프레임 블러를 다시 계산해 버벅여서 뺐다.
   `html { scrollbar-gutter: stable }` — 모달의 스크롤 잠금 때 스크롤바가 사라지며 페이지가 옆으로 밀리지 않게.
-- **커서 꼬리 (2026-10-02, gfactory.ai 커서 느낌)**: `components/CursorTrail.tsx`, 루트 레이아웃(`app/layout.tsx`)에 있어 홈·`/pdf` 모두 적용.
-  시스템 커서는 그대로 두고, 10px 점 10개가 꼬리처럼 따라오며 뒤로 갈수록 작고 옅어진다. 멈추면 꼬리가 포인터로
-  모였다가(약 0.65초) 페이드아웃, 창 밖으로 나가면 숨김. 흰 점 + `mix-blend-mode: difference` 라 라이트=검정,
-  다크=흰색, 스크린샷 위=반전. 호버 상태 변화·문구는 없다(카드에 이미 호버 반응이 있어 사용자가 빼자고 함).
-  위치는 React state 를 거치지 않고 rAF 루프가 각 점의 `transform` 에 직접 쓴다(점마다 앞 점을 lerp, 모이면 루프 정지).
-  "애니메이션은 CSS 만" 규칙의 유일한 예외 — 포인터 좌표는 CSS 로 못 받는다. 라이브러리는 없다.
-  `(hover: hover) and (pointer: fine)` 에서만, `prefers-reduced-motion` 이면 아예 동작 안 함, 인쇄 시 숨김.
-  검증 팁: 가려진 Chrome 창은 rAF 가 초당 1번 수준 → `window.requestAnimationFrame` 을 큐로 바꿔 수동으로 프레임을 돌린 뒤
-  스크린샷. 스크린샷 도구가 포인터를 창 밖으로 빼서 `pointerleave` 로 숨겨질 수 있다.
 - shadcn/ui 미도입 — 도입 기준은 `C:\dev\CLAUDE.md` 3절.
 - **테마 전환 = 메이플 대시보드와 같은 방식 (2026-11-26, 사용자)**: `components/theme-transition.ts`(메이플에서 옮김) — 바꾸는 순간 모든 색이 한 프레임에
   (`theme-switching`), view transition 이 되는 브라우저는 토글 자리에서 원이 퍼지며(라이트) / 모여들며(다크) 바뀜 + 토글에서 부드러운 빛(메이플은 주황,
@@ -68,3 +59,4 @@
 - **인쇄**: 다크에서 저장해도 밝게 — 토큰을 다시 정하고 `html { color-scheme: light !important }`(next-themes 가 인라인으로 넣은 dark 가 남으면 종이 여백이 까맣게 나옴). `body { zoom: 0.75 }` = 종이에서 약 9pt.
 - **기술 목록**은 배지 없이 글씨 한 줄, 설명할 수 있는 것만(Vitest · Playwright 뺌).
 - 무게(1440px 홈): 받는 양 2,488 → 849KB, 요소 275 → 225개, 높이 4,708 → 2,097px.
+- **커서 꼬리 뺌**(2026-12-24 사용자 "마우스 따라다니는건 없애자", 지인 의견 "요즘 잘 안 써"): `CursorTrail` 과 스타일 삭제. 옛 결정 원문 = history 맨 아래. 이제 움직임은 예외 없이 CSS 만(여닫기 · 등장 · 전환).

@@ -273,38 +273,6 @@ html.theme-vt-down::view-transition-old(root) {
   );
 }
 
-/* Cursor trail (<CursorTrail/>). JS writes each dot's transform; the dots fade
-   along the tail via --i. White + `difference` reads as black on the light
-   theme, white on the dark one, and inverts over screenshots. */
-.cursor-trail {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 120;
-  pointer-events: none;
-  mix-blend-mode: difference;
-  transition: opacity 0.5s ease-out;
-}
-.cursor-trail[data-idle] {
-  opacity: 0;
-}
-.cursor-trail > span {
-  position: absolute;
-  top: -5px;
-  left: -5px;
-  width: 10px;
-  height: 10px;
-  border-radius: 9999px;
-  background: #fff;
-  opacity: calc(0.85 - var(--i) * 0.075);
-  will-change: transform;
-}
-@media (hover: none), (pointer: coarse) {
-  .cursor-trail {
-    display: none;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

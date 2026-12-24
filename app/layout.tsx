@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "@/styles/globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import { CursorTrail } from "@/components/CursorTrail";
 import { portfolioSource } from "@/data/portfolio";
 
 const suit = localFont({
@@ -29,7 +28,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             the toggle's sun ↔ moon motion */}
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           {children}
-          <CursorTrail />
         </ThemeProvider>
       </body>
     </html>

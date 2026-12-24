@@ -20,7 +20,7 @@
 ## 정해진 결정 (한 줄씩 — 상세는 [decisions.md](decisions.md))
 
 - **색 = 역할 토큰**(`page` · `raised` · `ink` · `ink-soft` · `line` · `accent`), 글꼴 = SUIT Variable, 다크 = next-themes `class`, 한글 줄바꿈 = `keep-all` + `glueAll` + 데이터의 `\u00a0`.
-- **애니메이션은 순수 CSS**(`animate-rise` · `data-reveal` + RevealObserver). 예외 = 커서 꼬리(CursorTrail). `data-reveal` 은 transition · transform · opacity 유틸리티 없는 래퍼에만.
+- **애니메이션은 순수 CSS**(`animate-rise` · `data-reveal` + RevealObserver). `data-reveal` 은 transition · transform · opacity 유틸리티 없는 래퍼에만.
 - **구역 메뉴**는 켜짐을 직접 계산하고 누른 구역을 우선. 링크는 일반 `<a href="/#…">`. Hero 글자 크기를 바꾸면 메뉴의 `mt-[300px]` 도.
 - **문제 해결 여닫기** = `<details>` + CSS 만(메이플 `Reveal` · `SwapIcon` 값, globals.css `.story`).
 - **모달** = 기본 `<dialog>` + `showModal()`. 이미지는 카드 hover/focus 때 `preloadProjectImages()`.
@@ -62,4 +62,4 @@
 
 - 2026-12-16: 메이플 카드에 경험치 계산기 줄 · 홈 사진을 새 이름으로.
 - 2026-12-23 ~ 24: 개편 시안 여섯 개 → 4번 확정.
-- 2026-12-24: 개편 반영(사이트 `fb26459` · README 3개), 여닫기 움직임 `11b6a01`. Vitest · Playwright 를 빼면서 냠냠 상세의 "단위 테스트 156개 · e2e 30개"도 뺌.
+- 2026-12-24: 개편 반영(사이트 `fb26459` · README 3개), 여닫기 움직임 `11b6a01`, 커서 꼬리 뺌. Vitest · Playwright 를 빼면서 냠냠 상세의 "단위 테스트 156개 · e2e 30개"도 뺌.
