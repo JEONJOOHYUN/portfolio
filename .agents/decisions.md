@@ -57,6 +57,8 @@
   처음부터 열린 항목(`data-still`)은 누르기 전까지 움직이지 않는다. `*` 규칙은 `::details-content` 에 안 닿아 움직임 줄이기는 따로 끈다. 확인 = `_work/portfolio-check/v2/story.mjs` · `first.mjs`.
 - **프로젝트 카드** = 제목 · 글은 그냥 글이고 "자세히 보기" 버튼의 `::after` 가 카드 전체를 덮는다. 모달과 /pdf 의 본문은 `ProjectDetails` 하나. 데이터는 props 로 넘긴다(클라이언트 파일이 `data/portfolio.ts` 전체를 import 하지 않게).
 - **인쇄**: 다크에서 저장해도 밝게 — 토큰을 다시 정하고 `html { color-scheme: light !important }`(next-themes 가 인라인으로 넣은 dark 가 남으면 종이 여백이 까맣게 나옴). `body { zoom: 0.75 }` = 종이에서 약 9pt.
-- **기술 목록**은 배지 없이 글씨 한 줄, 설명할 수 있는 것만(Vitest · Playwright 뺌).
+- **기술 목록**은 배지 없이 글씨로, 설명할 수 있는 것만(Vitest · Playwright 뺌). 2026-12-24 지인 의견으로 두 줄로 나눔: 기술(React ~ shadcn/ui) / 서비스 · 도구(Supabase · Vercel · GitHub Actions · Git). Claude Code · Codex 는 "일하는 방식"에 이미 있어 목록에서 뺌.
+- **카드의 기술 한 줄** = `mainStack` 세 개(누르기 전에 보이게), 전체는 모달의 `techStack`.
+- **속도 문구는 싣지 않음**: "다음 과제는 첫 화면 속도" 항목을 뺌 — "2.7초를 더 줄이려"가 줄일 양으로 읽혔고, Clarity 값(75번째 백분위)이 기간마다 다름(2026-12-24 에 14일 2.7 · 7일 2.3 · 3일 3.5초).
 - 무게(1440px 홈): 받는 양 2,488 → 849KB, 요소 275 → 225개, 높이 4,708 → 2,097px.
 - **커서 꼬리 뺌**(2026-12-24 사용자 "마우스 따라다니는건 없애자", 지인 의견 "요즘 잘 안 써"): `CursorTrail` 과 스타일 삭제. 옛 결정 원문 = history 맨 아래. 이제 움직임은 예외 없이 CSS 만(여닫기 · 등장 · 전환).

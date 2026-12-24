@@ -30,6 +30,7 @@ export function ProjectCard({ project, onOpen }: { project: Project; onOpen: (pr
           <span className="block">{project.meta} </span>
         </p>
         <p className="mt-1.5 text-balance">{project.part}</p>
+        <p className="mt-1.5 text-sm leading-[1.6] text-ink-soft">{project.mainStack.join(", ")}</p>
         <button
           type="button"
           onClick={() => onOpen(project)}

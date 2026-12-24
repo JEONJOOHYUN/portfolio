@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { portfolioData } from "@/data/portfolio";
 import { Records } from "@/components/Records";
 import { Section } from "@/components/Section";
@@ -22,7 +23,14 @@ export function Background() {
         <Records rows={school} />
       </Section>
       <Section info={sections.skills}>
-        <p className="leading-[27px] text-pretty">{skills.join(", ")}</p>
+        <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-7 gap-y-2.5 leading-[27px]">
+          {skills.map((group) => (
+            <Fragment key={group.label}>
+              <dt className="whitespace-nowrap text-ink-soft">{group.label}</dt>
+              <dd className="text-pretty">{group.items.join(", ")}</dd>
+            </Fragment>
+          ))}
+        </dl>
       </Section>
     </>
   );

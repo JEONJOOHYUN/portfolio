@@ -40,8 +40,10 @@ export interface Project {
   what: string;
   /** 카드 둘째 줄: 팀 · 수상 */
   meta: string;
-  /** 카드 끝줄: 맡은 일 */
+  /** 카드 셋째 줄: 맡은 일 */
   part: string;
+  /** 카드 끝줄: 누르기 전에 보이는 주요 기술 세 개(전체는 techStack) */
+  mainStack: string[];
   period: string;
   team: string;
   role: string;
@@ -79,7 +81,7 @@ export interface PortfolioData {
   others: { title: string; rows: RecordRow[] };
   work: { title: string; body: string }[];
   school: RecordRow[];
-  skills: string[];
+  skills: { label: string; items: string[] }[];
 }
 
 /** The text as written. Pages use portfolioData; page metadata uses this (no invisible joiners in titles). */
@@ -160,6 +162,7 @@ export const portfolioSource: PortfolioData = {
       what: "아이 식습관 앱과 ESP32 무게\u00a0저울",
       meta: "졸업작품 · 2인\u00a0팀장",
       part: "웹과 기기\u00a0프로그램을 모두\u00a0맡았습니다.",
+      mainStack: ["Next.js", "Supabase", "ESP32"],
       period: "2026.10 – 2026.11",
       team: "졸업작품(캡스톤디자인 2) · 2인 팀 팀장",
       role: "팀장으로 기획과 일정을 맡고, 웹 앱 전체와 ESP32\u00a0펌웨어, 저울 조립·보정까지 직접 했습니다.",
@@ -198,6 +201,7 @@ export const portfolioSource: PortfolioData = {
       what: "AI로 나만의 폰트를 만드는 서비스",
       meta: "3인\u00a0팀 · 한이음 장려상",
       part: "AI\u00a0모델 비교와 초기\u00a0화면을 맡았습니다.",
+      mainStack: ["React", "TypeScript", "Tailwind\u00a0CSS"],
       period: "2025.04 – 2025.11",
       team: "3인 팀 프로젝트",
       role: "어떤 폰트 생성 모델을 쓸지 조사하는 역할을 맡아 MX\u2011Font·DeepVecFont 같은 오픈소스 모델을 비교하고, 몇 글자를 입력받아야 효율적인지 검토했습니다. 최종 파이프라인에는 MX\u2011Font가 쓰였습니다. 화면은 ChatGPT처럼 원하는 스타일을 대화하듯 입력하는 초기 화면과, 생성된 폰트를 확인·관리하는 관리자 페이지의 틀을 만들어 팀원에게 넘겼습니다.",
@@ -225,6 +229,7 @@ export const portfolioSource: PortfolioData = {
       what: "코드 타자 연습 플랫폼",
       meta: "4인\u00a0팀 · 학과 최우수",
       part: "화면 구현과 입력 최적화를 맡았습니다.",
+      mainStack: ["Next.js", "TypeScript", "Tailwind\u00a0CSS"],
       period: "2025.04 – 2025.11",
       team: "4인 팀 (FE 2명, BE 2명)",
       role: "Figma 시안을 기반으로 반응형 화면을 구현했고, 특히 키보드 입력마다 화면이 즉시 갱신돼야 하는 타자 연습 특성상 불필요한 리렌더링을 줄이는 상태 최적화 로직을 직접 작성했습니다.",
@@ -268,10 +273,6 @@ export const portfolioSource: PortfolioData = {
       title: "검사를 통과해야 배포합니다",
       body: "계산 검사가 하나라도 실패하면 배포되지\u00a0않습니다.",
     },
-    {
-      title: "다음 과제는 첫\u00a0화면 속도입니다",
-      body: "실제\u00a0방문자\u00a0기준 2.7초를 더\u00a0줄이려\u00a0합니다.",
-    },
   ],
 
   school: [
@@ -294,17 +295,8 @@ export const portfolioSource: PortfolioData = {
   ],
 
   skills: [
-    "React",
-    "Next.js",
-    "TypeScript",
-    "Tailwind\u00a0CSS",
-    "shadcn/ui",
-    "Supabase",
-    "Vercel",
-    "GitHub\u00a0Actions",
-    "Git",
-    "Claude\u00a0Code",
-    "Codex",
+    { label: "기술", items: ["React", "Next.js", "TypeScript", "Tailwind\u00a0CSS", "shadcn/ui"] },
+    { label: "서비스 · 도구", items: ["Supabase", "Vercel", "GitHub\u00a0Actions", "Git"] },
   ],
 };
 
