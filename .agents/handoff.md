@@ -4,7 +4,7 @@
 
 ## Current Goal
 
-배포가 끝난 개인 포트폴리오. 운영 = `main` 푸시 → Vercel → https://portfolio-eight-omega-91.vercel.app
+배포가 끝난 개인 포트폴리오. 운영 = `main` 푸시 → Vercel → https://jeonjoohyun.vercel.app
 마지막 큰 변경(2026-12-24): 메이플을 앞세운 한 장 구성으로 새로 짬(결정 · 이유 = [decisions.md](decisions.md) 맨 아래 "2026-12-24 개편").
 
 ## 구조
@@ -38,7 +38,7 @@
 - **같은 이름으로 이미지를 바꾸면 옛 사진이 나온다**(`/_next/image` · 브라우저 · `.next/cache/images`) → **새 파일 이름으로**.
 - 미리보기 창이 숨었거나 탭이 뒤에 있으면 rAF · IntersectionObserver · transition · 스크린샷이 멈춘다 → `tabs_context` 로 창 상태부터.
 - 오래 디버깅한 미리보기 탭은 HMR 상태가 꼬여 없는 변수 에러가 날 수 있다 → 새 탭으로.
-- Vercel 해시 배포 주소(`portfolio-xxxx-joohyun.vercel.app`)는 로그인 필요. 공개 주소는 eight-omega.
+- Vercel 해시 배포 주소(`portfolio-xxxx-joohyun.vercel.app`)는 로그인 필요. 공개 주소는 `jeonjoohyun.vercel.app`(옛 `portfolio-eight-omega-91` 은 307 로 넘어감).
 - **Tailwind v4 의 `translate-*` · `scale-*` 는 `translate` · `scale` 속성** → `transition-[translate,scale,…]`.
 - `next dev` · `next build` 가 보안 안내로 한 번씩 멈춘다(exit 1) → 다시 돌리면 진행. `AGENTS.md` 는 next dev 가 다시 씀(그대로 커밋).
 - `data/portfolio.ts` 의 NBSP 는 항상 `\u00a0` 로 적는다. Bash `node -e` 안의 백틱은 셸이 실행하니 긴 치환은 스크립트 파일로.
@@ -62,4 +62,4 @@
 
 - 2026-12-16: 메이플 카드에 경험치 계산기 줄 · 홈 사진을 새 이름으로.
 - 2026-12-23 ~ 24: 개편 시안 여섯 개 → 4번 확정.
-- 2026-12-24: 개편 반영(사이트 `fb26459` · README 3개), 여닫기 움직임 `11b6a01`, 커서 꼬리 뺌, 지인 의견 반영(카드 기술 줄 · 기술 두 줄 · 속도 항목 뺌). Vitest · Playwright 를 빼면서 냠냠 상세의 "단위 테스트 156개 · e2e 30개"도 뺌.
+- 2026-12-24: 개편 반영(사이트 `fb26459` · README 3개), 여닫기 움직임 `11b6a01`, 커서 꼬리 뺌, 지인 의견 반영(카드 기술 줄 · 기술 두 줄 · 속도 항목 뺌), 지난 프로젝트 글을 쉽게, 탭 아이콘 JH, 주소를 `jeonjoohyun.vercel.app` 으로. Vitest · Playwright 를 빼면서 냠냠 상세의 "단위 테스트 156개 · e2e 30개"도 뺌.

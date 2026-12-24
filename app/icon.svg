@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .ground { fill: #1c1b19 }
+    .letters { fill: none; stroke: #f4f3ef; stroke-width: 8 }
+    @media (prefers-color-scheme: dark) {
+      .ground { fill: #eeece6 }
+      .letters { stroke: #1c1b19 }
+    }
+  </style>
+  <rect class="ground" width="64" height="64" rx="15" />
+  <path class="letters" d="M31 13v28.5a8.5 8.5 0 0 1-17 0M47 13v38M31 31h16" />
+</svg>

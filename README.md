@@ -2,10 +2,10 @@
 
 풀⁠스⁠택 개⁠발⁠자 전⁠주⁠현⁠의 포⁠트⁠폴⁠리⁠오 사⁠이⁠트⁠입⁠니⁠다.<br>
 운⁠영 중⁠인 서⁠비⁠스⁠와 문⁠제⁠를 해⁠결⁠한 과⁠정⁠을 먼⁠저 보⁠여 주⁠고, 프⁠로⁠젝⁠트 카⁠드⁠를 누⁠르⁠면 맡⁠은 일⁠과 배⁠운 점⁠이 열⁠립⁠니⁠다.<br>
-[`/pdf`](https://portfolio-eight-omega-91.vercel.app/pdf)⁠는 같⁠은 내⁠용⁠을 모⁠두 펼⁠친 인⁠쇄⁠용⁠입⁠니⁠다.
+[`/pdf`](https://jeonjoohyun.vercel.app/pdf)⁠는 같⁠은 내⁠용⁠을 모⁠두 펼⁠친 인⁠쇄⁠용⁠입⁠니⁠다.
 
 <p>
-  <a href="https://portfolio-eight-omega-91.vercel.app"><img src="https://img.shields.io/badge/%EC%82%AC%EC%9D%B4%ED%8A%B8%20%EB%B3%B4%EA%B8%B0-OPEN-18181b?style=for-the-badge&labelColor=3f3f46" alt="사이트 보기"></a>
+  <a href="https://jeonjoohyun.vercel.app"><img src="https://img.shields.io/badge/%EC%82%AC%EC%9D%B4%ED%8A%B8%20%EB%B3%B4%EA%B8%B0-OPEN-18181b?style=for-the-badge&labelColor=3f3f46" alt="사이트 보기"></a>
 </p>
 
 ## 이 사⁠이⁠트⁠는 이⁠렇⁠게 만⁠들⁠었⁠습⁠니⁠다
