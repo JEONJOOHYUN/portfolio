@@ -116,7 +116,7 @@ export const portfolioSource: PortfolioData = {
 
   maple: {
     title: "메이플 유틸리티",
-    description: "메이플스토리의 숙제와 수익, 강화 기댓값을 한곳에서 보는 사이트입니다.",
+    description: "게임 메이플스토리에서 할\u00a0일과 수익, 장비 강화에 드는 평균 비용을 한곳에서 보는 사이트입니다.",
     stats: [
       { label: "방문자", value: "1,034명" },
       { label: "가입 회원", value: "292명" },
@@ -136,7 +136,7 @@ export const portfolioSource: PortfolioData = {
     {
       title: "제보받은 문제를 고치며, 빠진\u00a05곳을 더\u00a0찾았습니다",
       situation: "공개 첫날\u00a0밤, 보상 정보가 빠졌다는 제보를\u00a0받았습니다.",
-      decision: "제보받은\u00a0곳만 고치지\u00a0않고 전체를 다시\u00a0대조했습니다.",
+      decision: "제보받은\u00a0곳만 고치지\u00a0않고 전체\u00a0보상을 다시\u00a0대조했습니다.",
       result: "빠진\u00a05곳까지 함께 채워, 2시간\u00a041분\u00a0만에 수정을\u00a0마쳤습니다.",
     },
     {
@@ -146,10 +146,10 @@ export const portfolioSource: PortfolioData = {
       result: "Claude\u00a0Code와 Codex가 작업\u00a0전에 먼저 읽습니다. 8주\u00a0동안 문서 60여\u00a0개를 쌓았습니다.",
     },
     {
-      title: "홍보 전에 감당할\u00a0수\u00a0있는 인원부터 쟀습니다",
+      title: "홍보 전에 감당할\u00a0수\u00a0있는 방문\u00a0수부터 계산했습니다",
       situation: "무료 서버로 첫\u00a0홍보를 앞두고\u00a0있었습니다.",
       decision: "방문 한\u00a0번의 서버 사용량을 재서 한도를 계산했습니다.",
-      result: "하루 약\u00a0590명이라는 기준을 세우고, 서버비\u00a0없이 운영합니다.",
+      result: "비회원\u00a0기준 하루 방문 약\u00a0590회까지 무료로 감당할\u00a0수\u00a0있다는 답을 얻었고, 지금도 서버비\u00a0없이 운영합니다.",
     },
     {
       title: "규정에 맞춰 회원의 인증\u00a0키를 서버에서\u00a0없앴습니다",
@@ -174,7 +174,7 @@ export const portfolioSource: PortfolioData = {
       work: [
         "팀장으로 기획과 일정을 맡고, 웹\u00a0앱과 저울 프로그램을 모두 만들었습니다.",
         "무게 변화만으로 먹는\u00a0중인지 다\u00a0먹었는지 구분했습니다.",
-        "자리에 따라 최대\u00a035%까지 틀어지던 저울을 다시 고정하고 보정했습니다.",
+        "물건을 올린 자리에 따라 무게가 최대\u00a035%까지 틀리게 나오던 저울을 다시 고정하고 보정했습니다.",
       ],
       learnings: "센서 값은 늘 흔들려서, 값이 안정된 뒤에 판단해야 한다는 것을 배웠습니다.",
       techStack: [
@@ -209,7 +209,7 @@ export const portfolioSource: PortfolioData = {
         "생성된 폰트를 확인하고 관리하는 관리자\u00a0화면을 처음부터 끝까지 만들었습니다.",
         "스타일을 채팅처럼 입력하는 첫\u00a0화면은 기본\u00a0틀을 만들어 팀원에게 넘겼습니다.",
         "폰트 생성 모델을 비교해 후보를 정리했고, 팀은 그중 MX\u2011Font를 썼습니다.",
-        "글자를 몇\u00a0개 입력받아야 효율적인지 검토했습니다.",
+        "폰트를 만들\u00a0때 글자를 몇\u00a0개 입력받아야 하는지 검토했습니다.",
       ],
       learnings: "어떤 AI 모델을 쓰느냐에 따라 화면에서 받아야 할 입력도 달라진다는 것을 배웠습니다.",
       achievement: "2025 한이음 드림업 공모전 창의도전형 장려상 수상",
@@ -229,7 +229,7 @@ export const portfolioSource: PortfolioData = {
       part: "화면 구현과 입력 최적화를 맡았습니다.",
       mainStack: ["Next.js", "TypeScript", "Tailwind\u00a0CSS"],
       period: "2025.04 – 2025.11",
-      team: "4인 팀 (FE 2명, BE 2명)",
+      team: "4인 팀 (프론트엔드\u00a02명, 백엔드\u00a02명)",
       overview:
         "프로그래밍 코드로 타자 연습을 하는 웹 서비스입니다. 원하는 글을 넣어 연습할 수도 있습니다.",
       work: [
@@ -262,11 +262,11 @@ export const portfolioSource: PortfolioData = {
   work: [
     {
       title: "결정과 책임은 제가 맡습니다",
-      body: "Claude\u00a0Code가 구현하고 Codex가 리뷰합니다. 무엇을 만들지 정하고 결과를 확인하는 일은 직접\u00a0합니다.",
+      body: "구현에는 Claude\u00a0Code를, 코드\u00a0리뷰에는 Codex를 씁니다. 무엇을 만들지 정하고 결과를 확인하는 일은 직접\u00a0합니다.",
     },
     {
       title: "검사를 통과해야 배포합니다",
-      body: "계산 검사가 하나라도 실패하면 배포되지\u00a0않습니다.",
+      body: "테스트나 빌드가 하나라도 실패하면 배포되지\u00a0않습니다.",
     },
   ],
 
@@ -274,7 +274,7 @@ export const portfolioSource: PortfolioData = {
     {
       year: "2026 – 27",
       title: "대림대학교 스마트소프트웨어학과 전공심화",
-      note: "학점 4.16\u00a0/\u00a04.5 · 2027.02\u00a0졸업예정",
+      note: "학점 4.16\u00a0/\u00a04.5 · 2027.02\u00a0졸업\u00a0예정",
     },
     {
       year: "2021 – 26",
@@ -291,7 +291,7 @@ export const portfolioSource: PortfolioData = {
 
   skills: [
     { label: "기술", items: ["React", "Next.js", "TypeScript", "Tailwind\u00a0CSS", "shadcn/ui"] },
-    { label: "서비스 · 도구", items: ["Supabase", "Vercel", "GitHub\u00a0Actions", "Git"] },
+    { label: "서비스 · 도구", items: ["Supabase", "PostgreSQL", "Vercel", "GitHub\u00a0Actions", "Git"] },
   ],
 };
 
