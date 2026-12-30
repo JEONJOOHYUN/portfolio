@@ -118,11 +118,11 @@ export const portfolioSource: PortfolioData = {
     title: "메이플 유틸리티",
     description: "게임 메이플스토리에서 할\u00a0일과 수익, 장비 강화에 드는 평균 비용을 한곳에서 보는 사이트입니다.",
     stats: [
-      { label: "방문자", value: "1,034명" },
-      { label: "가입 회원", value: "292명" },
-      { label: "공개\u00a0뒤 개선", value: "53건" },
+      { label: "방문자", value: "1,180명" },
+      { label: "가입 회원", value: "308명" },
+      { label: "공개\u00a0뒤 개선", value: "68건" },
     ],
-    basis: ["2026.12.11 공개\u00a0뒤 2주\u00a0기준", "방문자는 Microsoft\u00a0Clarity, 봇\u00a0제외"],
+    basis: ["2026.12.11 ~ 12.30\u00a0기준", "방문자는 Microsoft\u00a0Clarity, 봇\u00a0제외"],
     links: [
       { label: "사이트 보기", url: "https://mautils.com" },
       { label: "GitHub", url: "https://github.com/JEONJOOHYUN/mautils" },
