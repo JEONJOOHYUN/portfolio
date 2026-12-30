@@ -274,7 +274,7 @@ export const portfolioSource: PortfolioData = {
     {
       year: "2026 – 27",
       title: "대림대학교 스마트소프트웨어학과 전공심화",
-      note: "학점 4.11\u00a0/\u00a04.5 · 2027.02\u00a0졸업예정",
+      note: "학점 4.16\u00a0/\u00a04.5 · 2027.02\u00a0졸업예정",
     },
     {
       year: "2021 – 26",
